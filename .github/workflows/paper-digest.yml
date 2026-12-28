@@ -1,0 +1,54 @@
+# Automatic runs of PaperDigest.
+# The program decides what to do from config.toml and the records (data branch). It never does the same thing twice.
+#   06:47  sends the daily mail at 07:00 (and a periodic mail when it is due), and collects new papers if that has not happened yet
+#   04:47  collects new papers early, so that an AI can summarize them before the morning mail
+#   08:47 · 10:47 · 13:47  once more, for days when GitHub starts a scheduled run late or skips it
+#   18:47  sends a periodic mail without summaries if the AI summaries it waited for did not come
+#   15:47 · 21:47  answer mail requests ('keyword: …' and 'find: …' mails in the inbox)
+#   (Every run looks at the mail requests first. With the doorbell, tools/gmail-doorbell.gs, a run starts as soon as a mail arrives.)
+# It also runs as soon as AI summaries arrive (files in the review/ folder), pushed to a working branch by a scheduled task or pasted from a chat on main.
+
+name: PaperDigest
+
+on:
+  schedule:
+    - cron: '47 4,6,8,10,13,15,18,21 * * *'
+      timezone: 'America/New_York'     # ← your time zone, for example 'Europe/London' or 'Asia/Singapore' (the mails follow it too)
+  push:
+    branches: ["**"]        # the name of the working branch depends on the AI (claude/…, ai/… and so on)
+    paths: ["review/**"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        default: "Check"
+        options: ["Check", "Test mail", "Send now", "Automatic"]
+
+permissions:
+  contents: write   # writes the records (data branch), commits interests.md changed by mail requests to main, deletes summaries it has taken in (branches, files on main)
+
+concurrency:
+  group: paper-digest
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60     # usually 1–35 minutes (when it waits for the mail time), longer on days when the search server is slow
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # summaries are pushed to working branches, but the program and the interests always come from the default branch (main)
+          ref: ${{ github.event_name == 'push' && github.event.repository.default_branch || '' }}
+
+      - name: Run
+        env:
+          ACTION: ${{ github.event_name == 'workflow_dispatch' && inputs.action || 'Automatic' }}
+          SCHEDULE: ${{ github.event.schedule }}    # which cron started a scheduled run (to note how late GitHub started it)
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          INBOX_ALLOW: ${{ secrets.INBOX_ALLOW }}   # (optional) addresses that may send mail requests. Without it, DIGEST_TO
+          PYTHONUNBUFFERED: "1"
+        run: python3 -m paperdigest workflow "$ACTION"
