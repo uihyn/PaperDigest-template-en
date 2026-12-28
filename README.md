@@ -79,7 +79,7 @@ A repository is the folder that holds the program and your settings. GitHub's **
 
 - It makes a **new repository** that starts with the files of someone else's repository. It is free.
 - The two are not connected afterwards. Whatever you change or delete in yours affects nobody else, and changes to the shared repository do not reach yours.
-- Do not press **Fork**, although it looks similar. A fork stays tied to the original: you cannot choose who sees it, and a fork of a private repository is deleted when your invitation ends.
+- Do not press **Fork**, although it looks similar. A fork of a public repository is always public. Anyone could read the interests you write there, and you cannot make it private.
 
 </details>
 
@@ -355,15 +355,16 @@ An AI rates the new papers against your research and writes a score, the key con
 
 | Your AI | Where the summaries arrive | What you do each day |
 |---|---|---|
-| **Claude** (Pro or higher) | Morning mail | Nothing |
+| **Claude** (Pro or higher, including Team) | Morning mail | Nothing |
 | **Gemini** (Google AI Pro, Ultra) | Morning mail | Nothing |
 | **ChatGPT** (paid plans) | Morning mail or the ChatGPT chat | Nothing (if it asks to save a file, allow it) |
 | **A free account** (any of the three) | AI chat, and by mail if you like | Upload the file attached to the mail to the chat |
 
 **Which AI do you use?** Choose one. You can switch later.
 
-<details><summary>👉 <b>I subscribe to Claude</b> (Pro or higher)</summary>
+<details><summary>👉 <b>I subscribe to Claude</b> (Pro or higher, including Team)</summary>
 
+- [ ] **Team and Enterprise plans only:** ask an Owner of your organization to turn on **GitHub** under [Connectors](https://claude.ai/admin-settings/connectors) and **Remote sessions → Scheduled tasks** under [Capabilities](https://claude.ai/admin-settings/capabilities). If both are on already, go on.
 - [ ] Sign in to [Claude Code](https://claude.ai/code). If it asks you to connect GitHub, follow the steps and press **Authorize**.
 - [ ] On the [Claude app installation page](https://github.com/apps/claude/installations/new), choose your account, choose `PaperDigest` under **Only select repositories**, and press **Install**.
 - [ ] On the [scheduled tasks page](https://claude.ai/code/routines), press **New task** (or **New**). If you see **Set up manually**, choose that.
@@ -479,7 +480,7 @@ Whichever AI you use, you can always follow **I only have a free account** above
 - **Claude**
   - If **History** shows a warning, check that you chose `PaperDigest` in both the GitHub connection and the app installation above, then press **Run now** again.
   - Leave the model at its default (Opus). Depending on your plan, Fable is billed as extra usage (usage credits), and the task may be turned off.
-  - With a **Team or Enterprise** account, an administrator first has to turn these on in the [admin settings](https://claude.ai/admin-settings): **Claude Code → Cloud sessions**, **Capabilities → Remote sessions → Scheduled tasks**, **Connectors → GitHub**.
+  - If you see `GitHub access is required for Claude Code cloud sessions` on a **Team or Enterprise** plan, the GitHub connector of your organization is still off. Once an Owner has turned it on, reload [Claude Code](https://claude.ai/code). If that does not help, ask whether **Cloud sessions** is on too, in the [admin settings for Claude Code](https://claude.ai/admin-settings/claude-code).
 - **Gemini**
   - If it says that **Automations** are not available, look at your plan. The free plan and Google AI Plus cannot schedule tasks. Work and school accounts cannot connect GitHub.
   - If it could not push `ai/test`, install **GitHub** from the list of plugins in Antigravity and try again.
@@ -499,6 +500,7 @@ Whichever AI you use, you can always follow **I only have a free account** above
 | Change the mail time, the number of papers or who gets the mails | [Change the settings](docs/guide.md#change-the-settings) |
 | No mail, or something looks wrong | [When something goes wrong](docs/guide.md#when-something-goes-wrong) |
 | Tell a colleague about it | [Share it with others](docs/guide.md#share-it-with-others) |
+| Pause it or stop for good | [Pause or stop](docs/guide.md#pause-or-stop) |
 
 ## What is in this repository
 
