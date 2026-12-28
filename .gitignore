@@ -1,0 +1,5 @@
+# where the records (the data branch) are attached
+.data/
+__pycache__/
+*.pyc
+preview/
