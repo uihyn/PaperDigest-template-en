@@ -1,0 +1,46 @@
+# PaperDigest settings: mail time and number of papers
+#   Your interests (keywords, authors, research summary) go into interests.md, and mail addresses and the password into GitHub Secrets.
+#   Leave the quotes ("") and = signs as they are. After a change, you can test it with Actions → PaperDigest → Run workflow → 'Check'.
+#   The time zone is not here but in .github/workflows/paper-digest.yml ('Change the time zone' in docs/guide.md).
+
+language = "en"            # language of the mails and messages
+send_time = "07:00"        # when the daily and periodic mails go out (to change it, see 'Change the mail time' in docs/guide.md)
+
+[daily]                    # Daily new papers: every morning, the new papers that match your interests
+enabled = true
+max_cards = 15             # most papers shown as a card (the others as a title only)
+min_card_score = 3         # papers with an interest score (out of 20) below this appear as a title only
+send_when_empty = false    # send a mail on days without new papers too
+summaries = 10             # most papers an AI (Claude, ChatGPT, Gemini) summarizes per day. 0 = no summaries in the daily mail (without them, it shows sentences from the abstracts)
+
+[weekly]                   # Weekly top papers: last week's must-read papers (rated and summarized by an AI)
+enabled = true
+weekday = "Mon"
+papers = "2-5"
+
+[monthly]                  # Monthly top papers: on the 1st, last month's must-read papers
+enabled = true
+papers = "3-10"
+
+[quarterly]                # Quarterly top papers: Jan 1, Apr 1, Jul 1 and Oct 1, last quarter's must-read papers
+enabled = true
+papers = "10"
+
+[review]                   # AI ratings and summaries for the periodic mails
+must_read_score = 7        # AI score (0 to 10) for a must-read paper. If there are too few, the next best fill up (4 points or more only)
+wait_until = "18:00"       # how long a periodic mail waits for the AI on the mail date. After that the candidates go out first (without any earlier summaries it does not wait, but sends in the morning)
+candidates = 40            # most candidates the AI rates
+full_text = 10             # for how many of the best candidates the full text is fetched in advance
+
+[search]
+first_run_days = 7         # how many days back the first run and the test mail look
+preprints = true           # include preprints from bioRxiv and others
+
+[mail]
+sender_name = "PaperDigest"   # name of the sender in your inbox
+smtp_host = "smtp.gmail.com"
+smtp_port = 465
+
+[inbox]                    # Mail requests: send 'keyword: …' or 'find: …' to the sending Gmail to change your interests or to search, and get a reply
+enabled = true             # reads only mails from the recipients (DIGEST_TO, or INBOX_ALLOW). false turns it off
+max_per_run = 10           # most mails handled in one run
