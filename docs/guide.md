@@ -9,6 +9,7 @@ Look things up here after the setup. For the setup itself, follow the [front pag
 - [Mail requests](#mail-requests): change your interests and search by mail
 - [Add the doorbell](#add-the-doorbell): replies within minutes, and the morning mail on time
 - [Change the settings](#change-the-settings)
+- [Pause or stop](#pause-or-stop)
 - [What it costs](#what-it-costs)
 - [When something goes wrong](#when-something-goes-wrong)
 - [Share it with others](#share-it-with-others)
@@ -24,8 +25,8 @@ Look things up here after the setup. For the setup itself, follow the [front pag
 | Change who gets the mails | The pencil next to `DIGEST_TO` on the [secrets page](../../../settings/secrets/actions). Separate several addresses with commas (they do not see each other's address) |
 | Change the mail time or the number of papers | [Change the settings](#change-the-settings) |
 | Run it by hand | **Run workflow** on the [PaperDigest page under Actions](../../../actions/workflows/paper-digest.yml) (see the table below) |
-| Pause it | On the same page, **⋯** at the top right, then **Disable workflow** (later **Enable workflow**). You turn off a scheduled AI task [in that AI](#switch-to-another-ai) |
-| Stop for good | **Delete this repository** at the bottom of the repository's **Settings**, delete the [scheduled AI task](#switch-to-another-ai), and delete the app password in your Google Account |
+| Pause it, start it again | **Disable workflow** on the same page. Turn off the scheduled AI task and the doorbell as well ([steps](#pause-it)) |
+| Stop for good | Delete the scheduled AI task, the doorbell, the repository and the app password, in that order ([steps](#stop-for-good)) |
 
 These are the choices in **Run workflow**.
 
@@ -299,6 +300,39 @@ If the table still has the old values, the mails show a reminder at the bottom f
 - [ ] Send `update journal-IF.md with this year's impact factors` to an [AI that is connected to your repository](#let-an-ai-edit-the-file-in-your-repository), and merge the pull request it opens.
 - [ ] If no AI is connected, [edit `journal-IF.md`](../../../edit/main/journal-IF.md) yourself. The lines look like `- Journal name: value`.
 
+## Pause or stop
+
+### Pause it
+
+This keeps your repository and settings as they are. Turn off only what you have set up.
+
+- [ ] On the [Actions page](../../../actions/workflows/paper-digest.yml), open **⋯** at the top right and press **Disable workflow**. Collecting papers, the mails, and the replies to mail requests all stop.
+- [ ] If you have a scheduled AI task, turn it off [in that AI](#switch-to-another-ai). In Claude, open the task and use the on/off switch at the top.
+- [ ] If you added the doorbell, open its project in [Apps Script](https://script.google.com) with the **sending Gmail account**, and delete the two lines `ring` and `morning` under ⏰ **Triggers** on the left. Otherwise it keeps trying to wake a program that is turned off, and Google sends you error mails.
+
+✅ When the Actions page shows the button **Enable workflow**, the program is paused.
+
+### Start it again
+
+- [ ] On the Actions page, press **Enable workflow**.
+- [ ] Turn the scheduled AI task on again.
+- [ ] If you added the doorbell, open its project, choose `setup` in the list of functions at the top, and press **▷ Run**. The two lines come back.
+
+The next daily mail also brings the papers that came out during the pause, up to the last 30 days. To get them right away, run `Send now` under **Run workflow**.
+
+### Stop for good
+
+Go from top to bottom. If you delete the repository first, the scheduled task and the doorbell look for a repository that is gone, and report errors.
+
+- [ ] [In that AI](#switch-to-another-ai), delete every scheduled task that uses this repository.
+- [ ] If you added the doorbell, delete its two trigger lines as under [Pause it](#pause-it).
+- [ ] If you added the doorbell, also **Delete** its token `PaperDigest-doorbell` on GitHub's [token page](https://github.com/settings/personal-access-tokens).
+- [ ] If you want to keep your interests, copy the text of [`interests.md`](../interests.md).
+- [ ] At the bottom of the [repository settings](../../../settings), under **Danger Zone**, press **Delete this repository** and confirm as the page tells you. This deletes the program, your interests, the paper records and the secrets.
+- [ ] On the [app passwords page](https://myaccount.google.com/apppasswords) of the **sending Gmail account**, delete the password you made for this program.
+
+You can restore a repository you deleted by mistake within 90 days, on GitHub under **Settings → Repositories → Deleted repositories**.
+
 ## What it costs
 
 - **GitHub:** free. A private repository gets 2,000 free minutes of running time a month, and this program uses about 700–1,400 of them, depending on the AI you use. If you have not registered a payment method, nothing is charged when they run out. The runs just stop.
@@ -351,8 +385,6 @@ A colleague does not use your repository. They make **their own repository** fro
 
 **For a colleague who prefers Korean** there is a [Korean shared repository](https://github.com/uihyn/PaperDigest-template-kr), with the instructions and the mails in Korean. You share it in the same way.
 
-**As long as the shared repository is private**, only people with a GitHub account and an invitation can see the instructions. A link alone leads to a 404 page, so send the whole text below.
-
 - [ ] Copy this text and send it to your colleague. It also works for someone who has never used GitHub.
 
   ```text
@@ -360,19 +392,16 @@ A colleague does not use your repository. They make **their own repository** fro
   If you use ChatGPT, Gemini or Claude, it also summarizes them with your research in mind.
   You set it up once in the web browser of a computer, with nothing to install (about 40 minutes).
 
-  1. If you have no GitHub account, make one here: https://github.com/signup
-  2. Tell me your GitHub username. I will send you an invitation.
-  3. In the invitation mail from GitHub press View invitation, and on the page that opens press Accept invitation.
-  4. Open the address below and follow the page from step 1. You do not need to know GitHub.
-     https://github.com/uihyn/PaperDigest-template-en#readme
+  Open the address below and follow the page from step 1. You do not need to know GitHub.
+  https://github.com/uihyn/PaperDigest-template-en#readme
   ```
 
-- [ ] When you have the username, invite that person to the shared repository. Only its owner can do that, so if you are not the owner, ask them.
+The shared repository is public, so anyone can open it without an invitation. If your colleague sees a 404 page, it has been made private, and its owner has to invite them as described below.
 
 <details><summary>If you own the shared repository</summary>
 
-- **Invite people one by one:** on the [Collaborators page](https://github.com/uihyn/PaperDigest-template-en/settings/access), press **Add people** and enter the GitHub username. An invited person can also change files in the shared repository, so press **Remove** once they have finished step 2. Their own repository stays.
-- **Open it to everyone:** on the [settings page](https://github.com/uihyn/PaperDigest-template-en/settings), at the bottom under **Danger Zone**, choose public under **Change visibility**. From then on anyone can read the instructions without an account, and you can leave lines 2 and 3 out of the text above.
+- **Invite people while it is private:** ask your colleague for their GitHub username. On the [Collaborators page](https://github.com/uihyn/PaperDigest-template-en/settings/access), press **Add people** and enter it. Your colleague presses **View invitation** in the mail from GitHub, and **Accept invitation** on the page that opens. An invited person can also change files in the shared repository, so press **Remove** once they have finished step 2. Their own repository stays.
+- **Switch between public and private:** on the [settings page](https://github.com/uihyn/PaperDigest-template-en/settings), at the bottom under **Danger Zone**, press **Change visibility**. If you make it private, only people you invite can see the instructions.
 - Automatic runs are turned off in the shared repository. They have to be on in your colleague's repository. If they see **Enable workflow**, tell them to press it.
 
 </details>
