@@ -1,10 +1,10 @@
 # PaperDigest
 
-Finds the **new papers in your field and mails them to you at 7 every morning**. If you use an AI (ChatGPT, Gemini, Claude), it also scores each paper against your own research and summarizes it.
+Finds the **new papers in your field and mails them to you every morning**. If you use an AI (ChatGPT, Gemini, Claude), it also scores each paper against your own research and summarizes it.
 
 <a href="https://uihyn.github.io/PaperDigest-template-en/"><img src="docs/pictures/setup-button.svg" width="360" alt="Set it up with clicks: opens the setup page"></a>
 
-**New here? Just press this button, on a computer.** A small guide stays at the side of your screen and shows you, one thing at a time, what to press on the real GitHub and Google pages. It saves your interests and sends the first mail for you. You do not need to know GitHub. It works best in Chrome or Edge.
+**New here? Just press this button, on a computer. It takes about 15 minutes.** A small guide stays at the side of your screen and shows you, one thing at a time, what to press on the real GitHub and Google pages. It saves your interests and sends the first mail for you. You do not need to know GitHub. It works best in Chrome or Edge.
 Already set up? Go to the [guide](docs/guide.md).
 
 > [!NOTE]
@@ -36,7 +36,8 @@ It searches the journal articles in PubMed and the preprints on servers such as 
 | 4 | [Which Gmail account sends the mails?](#step-4-which-gmail-account-sends-the-mails) | 5–10 min |
 | 5 | [Where and when should they arrive?](#step-5-where-and-when-should-they-arrive) | 5–10 min |
 | 6 | [Does it work?](#step-6-does-it-work) | 10 min |
-| 7 | [Do you want AI summaries?](#step-7-do-you-want-ai-summaries-optional) (optional) | 3–15 min |
+| 7 | [Do you want the mail at 7 sharp?](#step-7-do-you-want-the-mail-at-7-sharp-optional) (optional) | 5–10 min |
+| 8 | [Do you want AI summaries?](#step-8-do-you-want-ai-summaries-optional) (optional) | 3–15 min |
 
 Three things before you start:
 
@@ -279,7 +280,7 @@ Your mail addresses and the password do not go into a file. They go into GitHub'
 
 </details>
 
-The mails arrive at 7 in the morning. **Are you on New York time (US Eastern)?**
+The mails are set for 7 in the morning. **Are you on New York time (US Eastern)?**
 
 <details><summary>👉 <b>Yes</b></summary>
 
@@ -339,7 +340,7 @@ Below the secrets, the result lists the papers of the last 7 days. **Do they mat
 
 </details>
 
-✅ **When the mail is there, you are done.** From now on a mail arrives at 7 in the morning on every day that has new papers. On Mondays you also get the top papers of last week, and on the 1st those of last month.
+✅ **When the mail is there, you are done.** From now on a mail arrives in the morning on every day that has new papers. On Mondays you also get the top papers of last week, and on the 1st those of last month.
 
 <details><summary>If you get stuck</summary>
 
@@ -349,12 +350,51 @@ Below the secrets, the result lists the papers of the last 7 days. **Do they mat
   - If it says `Mail sign-in failed` or `Could not sign in`, check that `SMTP_USER` is the Gmail address from step 4, then make a new app password and enter it again as `SMTP_PASSWORD`.
 - If it says **Invalid workflow file** or `Unknown timezone`, the time zone from step 5 is mistyped. Copy it from the list once more.
 - After a correction, always start a new run with **Run workflow**. **Re-run jobs** on an old run uses the files from before your correction.
-- In the first days GitHub may start the morning run a few hours late. If that goes on, add the [doorbell](docs/guide.md#add-the-doorbell).
+- If the morning mail comes a few hours late, nothing is broken: GitHub started late. To get it at 7, go to step 7.
 - For anything else, see [When something goes wrong](docs/guide.md#when-something-goes-wrong).
 
 </details>
 
-## Step 7. Do you want AI summaries? (optional)
+## Step 7. Do you want the mail at 7 sharp? (optional)
+
+On its own, GitHub often starts a few hours later than scheduled. A free Google alarm wakes GitHub every morning, so that the mail comes at 7.
+
+<details><summary>👉 <b>Yes, at 7</b></summary>
+
+- [ ] Open [Set the alarm](https://uihyn.github.io/PaperDigest-template-en/#alarm) and press what it shows you. It also checks that the alarm rings (about 5 minutes).
+
+<details><summary>If that page does not open: set it by hand (about 10 minutes)</summary>
+
+- [ ] Open [`morning-alarm.gs`](tools/morning-alarm.gs) and press the copy button (**Copy raw file**).
+- [ ] Open a [new Apps Script](https://script.new), delete everything in it, and paste.
+- [ ] Near the top, replace `OWNER` with your GitHub username.
+- [ ] If you changed the time zone in step 5, replace `America/New_York` in the line `const TIMEZONE` with yours.
+- [ ] Open [make a key](https://github.com/settings/personal-access-tokens/new?name=PaperDigest%20alarm&description=Lets%20the%20morning%20alarm%20wake%20PaperDigest&expires_in=none&actions=write). Under **Only select repositories** choose your `PaperDigest`, and press **Generate token** at the bottom, twice. The name and the permission are already filled in.
+- [ ] Copy the key you get, paste it over `github_pat_...` in the script, and save (💾).
+- [ ] Press **▷ Run** at the top, and choose your account under **Review permissions**. If you see "Google hasn't verified this app", press **Advanced**, **Go to (project name)** and **Allow**. You see this because you made the script yourself.
+- [ ] Check that a new **PaperDigest** line has appeared in the list on the [Actions page](../../actions/workflows/paper-digest.yml).
+
+</details>
+
+</details>
+
+<details><summary>👉 <b>A little late is fine</b></summary>
+
+Leave it as it is. The mail comes in the course of the morning on days with new papers, and you can add the alarm later.
+
+</details>
+
+✅ With the alarm, the mail comes at 7 in the morning from tomorrow on, on every day that has new papers. All the alarm does is wake GitHub. It cannot see your mail or files.
+
+<details><summary>If you get stuck</summary>
+
+- If red text appears below **▷ Run**, press it once more. If the red text stays, make a new key and put it in. The repository was not chosen, or the key was cut off.
+- If the alarm fails later, Google sends an error mail to that account. Open the project in [Apps Script](https://script.google.com) and press **▷ Run** again.
+- If you also want replies to mail requests within minutes, add the [doorbell](docs/guide.md#add-the-doorbell) instead. The alarm is part of it.
+
+</details>
+
+## Step 8. Do you want AI summaries? (optional)
 
 An AI rates the new papers against your research and writes a score, the key conclusions, the main results and the **relevance to your research**. You need no API key. It works with the subscription or the free account you already have.
 
