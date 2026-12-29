@@ -7,7 +7,7 @@ Look things up here after the setup. For the setup itself, follow the [front pag
 - [Get AI summaries](#get-ai-summaries): with ChatGPT, Gemini or Claude
 - [Write your interests](#write-your-interests)
 - [Mail requests](#mail-requests): change your interests and search by mail
-- [Add the doorbell](#add-the-doorbell): replies within minutes, and the morning mail on time
+- [Add the doorbell](#add-the-doorbell): replies to mail requests within minutes
 - [Change the settings](#change-the-settings)
 - [Pause or stop](#pause-or-stop)
 - [What it costs](#what-it-costs)
@@ -25,8 +25,8 @@ Look things up here after the setup. For the setup itself, follow the [front pag
 | Change who gets the mails | The pencil next to `DIGEST_TO` on the [secrets page](../../../settings/secrets/actions). Separate several addresses with commas (they do not see each other's address) |
 | Change the mail time or the number of papers | [Change the settings](#change-the-settings) |
 | Run it by hand | **Run workflow** on the [PaperDigest page under Actions](../../../actions/workflows/paper-digest.yml) (see the table below) |
-| Pause it, start it again | **Disable workflow** on the same page. Turn off the scheduled AI task and the doorbell as well ([steps](#pause-it)) |
-| Stop for good | Delete the scheduled AI task, the doorbell, the repository and the app password, in that order ([steps](#stop-for-good)) |
+| Pause it, start it again | **Disable workflow** on the same page. Turn off the scheduled AI task and the alarm as well ([steps](#pause-it)) |
+| Stop for good | Delete the scheduled AI task, the alarm, the repository and the app password, in that order ([steps](#stop-for-good)) |
 
 These are the choices in **Run workflow**.
 
@@ -39,7 +39,7 @@ These are the choices in **Run workflow**.
 
 ## The mails you get
 
-The sender is **PaperDigest**, and all mails arrive at 7 in the morning in [your time zone](#change-the-time-zone).
+The sender is **PaperDigest**, and all mails are set for 7 in the morning in [your time zone](#change-the-time-zone). GitHub often starts a few hours late, so if you want them at 7 sharp, add the [morning alarm](../README.md#step-7-do-you-want-the-mail-at-7-sharp-optional).
 
 | Mail | When | What is in it |
 |---|---|---|
@@ -58,7 +58,7 @@ What the cards show:
 
 ## Get AI summaries
 
-[Step 7 of the front page](../README.md#step-7-do-you-want-ai-summaries-optional) shows how to set this up. Every AI rates by the same rules, and the mail always has the same parts: score, key conclusions, main results, relevance to your research, and assessment.
+[Step 8 of the front page](../README.md#step-8-do-you-want-ai-summaries-optional) shows how to set this up. Every AI rates by the same rules, and the mail always has the same parts: score, key conclusions, main results, relevance to your research, and assessment.
 
 | Way | Which AI | How it works |
 |---|---|---|
@@ -79,7 +79,7 @@ What the cards show:
 
 ### Switch to another AI
 
-Set up the new AI as in [step 7 of the front page](../README.md#step-7-do-you-want-ai-summaries-optional), and turn off the scheduled task of the old one. No other setting has to change.
+Set up the new AI as in [step 8 of the front page](../README.md#step-8-do-you-want-ai-summaries-optional), and turn off the scheduled task of the old one. No other setting has to change.
 
 | AI | Where its scheduled tasks are |
 |---|---|
@@ -144,7 +144,7 @@ We study PINK1-Parkin mitophagy in models of Parkinson's disease.
 
 ### Let an AI edit the file in your repository
 
-Once an AI is connected to your repository ([step 7 of the front page](../README.md#step-7-do-you-want-ai-summaries-optional)), it can edit `interests.md` directly, without copying and pasting. The rules for filling in and reviewing the file are in the repository, and the AI finds them by itself.
+Once an AI is connected to your repository ([step 8 of the front page](../README.md#step-8-do-you-want-ai-summaries-optional)), it can edit `interests.md` directly, without copying and pasting. The rules for filling in and reviewing the file are in the repository, and the AI finds them by itself.
 
 - [ ] Choose your repository in the AI you use, and send `Review interests.md` or `Fill in the blanks in interests.md`. If you want something changed, just say so.
   - Claude: these links open with the text already typed. [Review my interests](https://claude.ai/code?prompt=Review%20interests.md) · [Fill in the blanks](https://claude.ai/code?prompt=Fill%20in%20the%20blanks%20in%20interests.md)
@@ -203,10 +203,10 @@ The reply comes with the next automatic run, around **04:47 · 06:47 · 08:47 ·
 
 ## Add the doorbell
 
-Google's free Apps Script can do two things for you (10 minutes, optional).
+Google's free Apps Script can do two things for you (10 minutes, optional). If all you want is the morning mail on time, use the [morning alarm](../README.md#step-7-do-you-want-the-mail-at-7-sharp-optional), which is simpler.
 
 - When a new mail reaches the sending Gmail, it wakes the program, and **the reply comes within 5–10 minutes**.
-- It wakes the program once every morning around 6:50, so **the morning mail comes at about 7:00** even on days when GitHub starts its scheduled runs late.
+- It wakes the program once every morning around 6:45, so **the morning mail comes at 7:00** even on days when GitHub starts its scheduled runs late.
 
 **1) Make a GitHub token**
 
@@ -232,7 +232,7 @@ Google's free Apps Script can do two things for you (10 minutes, optional).
 <details><summary>Good to know, and how to stop</summary>
 
 - The token can only handle the Actions of your repository and cannot read its code. The doorbell only wakes the program, and never sends the text of a mail to GitHub.
-- If you only want the morning mail on time, delete the `ring` line under ⏰ **Triggers** on the left after you turn it on.
+- If you added the morning alarm before, delete its line `morning` under ⏰ **Triggers** in that project. The doorbell now wakes the program instead.
 - If you change the mail time, change the time of the doorbell [as well](#change-the-mail-time).
 - If you replace the script with a newer one, run `setup` once more. Under ⏰ **Triggers** you should see two lines, `ring` and `morning`.
 - If it fails, Google sends an error mail to the sending Gmail. Check which repository the token is for and its Actions permission.
@@ -261,20 +261,20 @@ Open [edit `config.toml`](../../../edit/main/config.toml), change the value, and
 - [ ] In [`config.toml`](../../../edit/main/config.toml), change `send_time = "07:00"` to the time you want. Use a full hour.
 - [ ] In [`paper-digest.yml`](../../../edit/main/.github/workflows/paper-digest.yml), replace the `cron` line with the one in the table below. The run that sends the mail starts 13 minutes before the mail time.
 - [ ] If you use a [scheduled AI task](#switch-to-another-ai), change its time as in the table too. Too early, and the papers of the day are not there yet. Too late, and the summaries miss the mail.
-- [ ] If you added the doorbell, change `MORNING_HOUR` and `MORNING_MINUTE` in the script and run `setup` again.
+- [ ] If you added the alarm or the doorbell, open its project in [Apps Script](https://script.google.com), change `MORNING_HOUR` and `MORNING_MINUTE` as in the table, save, and press **▷ Run** again. For the doorbell, choose `setup` in the list of functions at the top first.
 
-| Mail time | `cron` line | Claude | Gemini | ChatGPT | Doorbell |
+| Mail time | `cron` line | Claude | Gemini | ChatGPT | Alarm, doorbell |
 |---|---|---|---|---|---|
-| 06:00 | `- cron: '47 3,5,8,10,13,15,18,21 * * *'` | 4:17 | 5:10 | 5:30 | 5:50 |
-| 07:00 (as it comes) | `- cron: '47 4,6,8,10,13,15,18,21 * * *'` | 5:17 | 6:10 | 6:30 | 6:50 |
-| 08:00 | `- cron: '47 5,7,9,10,13,15,18,21 * * *'` | 6:17 | 7:10 | 7:30 | 7:50 |
-| 09:00 | `- cron: '47 6,8,10,13,15,18,21 * * *'` | 7:17 | 8:10 | 8:30 | 8:50 |
+| 06:00 | `- cron: '47 3,5,8,10,13,15,18,21 * * *'` | 4:17 | 5:10 | 5:30 | 5:45 |
+| 07:00 (as it comes) | `- cron: '47 4,6,8,10,13,15,18,21 * * *'` | 5:17 | 6:10 | 6:30 | 6:45 |
+| 08:00 | `- cron: '47 5,7,9,10,13,15,18,21 * * *'` | 6:17 | 7:10 | 7:30 | 7:45 |
+| 09:00 | `- cron: '47 6,8,10,13,15,18,21 * * *'` | 7:17 | 8:10 | 8:30 | 8:45 |
 
 ### Change the time zone
 
 - [ ] In [`paper-digest.yml`](../../../edit/main/.github/workflows/paper-digest.yml), replace the name in the line `timezone: 'America/New_York'` with the **TZ identifier** of your time zone from [this list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). The schedule and the mails both follow this line.
 - [ ] If you use a scheduled AI task, check that its time is in the same time zone.
-- [ ] If you added the doorbell, change `TIMEZONE` in the script and run `setup` again.
+- [ ] If you added the alarm or the doorbell, change `TIMEZONE` in its script, save, and press **▷ Run** again. For the doorbell, choose `setup` in the list of functions at the top first.
 
 ### Update the journal impact factors
 
@@ -308,7 +308,7 @@ This keeps your repository and settings as they are. Turn off only what you have
 
 - [ ] On the [Actions page](../../../actions/workflows/paper-digest.yml), open **⋯** at the top right and press **Disable workflow**. Collecting papers, the mails, and the replies to mail requests all stop.
 - [ ] If you have a scheduled AI task, turn it off [in that AI](#switch-to-another-ai). In Claude, open the task and use the on/off switch at the top.
-- [ ] If you added the doorbell, open its project in [Apps Script](https://script.google.com) with the **sending Gmail account**, and delete the two lines `ring` and `morning` under ⏰ **Triggers** on the left. Otherwise it keeps trying to wake a program that is turned off, and Google sends you error mails.
+- [ ] If you added the alarm or the doorbell, open its project in [Apps Script](https://script.google.com) with the Google account you used for it, and delete every line you see under ⏰ **Triggers** on the left (`morning`, `ring`). Otherwise it keeps trying to wake a program that is turned off, and Google sends you error mails.
 
 ✅ When the Actions page shows the button **Enable workflow**, the program is paused.
 
@@ -316,17 +316,17 @@ This keeps your repository and settings as they are. Turn off only what you have
 
 - [ ] On the Actions page, press **Enable workflow**.
 - [ ] Turn the scheduled AI task on again.
-- [ ] If you added the doorbell, open its project, choose `setup` in the list of functions at the top, and press **▷ Run**. The two lines come back.
+- [ ] If you added the alarm or the doorbell, open its project and press **▷ Run**. For the doorbell, choose `setup` in the list of functions at the top first. The lines come back.
 
 The next daily mail also brings the papers that came out during the pause, up to the last 30 days. To get them right away, run `Send now` under **Run workflow**.
 
 ### Stop for good
 
-Go from top to bottom. If you delete the repository first, the scheduled task and the doorbell look for a repository that is gone, and report errors.
+Go from top to bottom. If you delete the repository first, the scheduled task and the alarm look for a repository that is gone, and report errors.
 
 - [ ] [In that AI](#switch-to-another-ai), delete every scheduled task that uses this repository.
-- [ ] If you added the doorbell, delete its two trigger lines as under [Pause it](#pause-it).
-- [ ] If you added the doorbell, also **Delete** its token `PaperDigest-doorbell` on GitHub's [token page](https://github.com/settings/personal-access-tokens).
+- [ ] If you added the alarm or the doorbell, delete its trigger lines as under [Pause it](#pause-it).
+- [ ] If you added the alarm or the doorbell, also **Delete** its key, `PaperDigest alarm …` or `PaperDigest-doorbell`, on GitHub's [token page](https://github.com/settings/personal-access-tokens).
 - [ ] If you want to keep your interests, copy the text of [`interests.md`](../interests.md).
 - [ ] At the bottom of the [repository settings](../../../settings), under **Danger Zone**, press **Delete this repository** and confirm as the page tells you. This deletes the program, your interests, the paper records and the secrets.
 - [ ] On the [app passwords page](https://myaccount.google.com/apppasswords) of the **sending Gmail account**, delete the password you made for this program.
@@ -335,7 +335,7 @@ You can restore a repository you deleted by mistake within 90 days, on GitHub un
 
 ## What it costs
 
-- **GitHub:** free. A private repository gets 2,000 free minutes of running time a month, and this program uses about 700–1,400 of them, depending on the AI you use. If you have not registered a payment method, nothing is charged when they run out. The runs just stop.
+- **GitHub:** free. A private repository gets 2,000 free minutes of running time a month, and this program uses about 700–1,400 of them, depending on the AI you use and on the alarm. If you have not registered a payment method, nothing is charged when they run out. The runs just stop.
 - **AI:** a free account of ChatGPT, Gemini or Claude is enough to fill in your interests and to summarize the attached files. Automatic summaries every day use up some of the subscription you have (Claude Pro or higher, Google AI Pro or Ultra, a paid ChatGPT plan). No API key is used.
 - **Gmail, Europe PMC, Crossref, OpenAlex, Google Apps Script:** free.
 
@@ -363,7 +363,7 @@ First open that day's run on the [Actions page](../../../actions/workflows/paper
 |---|---|
 | No mail | Look in the spam folder and the Promotions tab. If you receive the mails at the sending Gmail, check that `DIGEST_TO` is exactly the same address as `SMTP_USER`, without a `+` |
 | Nothing arrives at a school or work address | The spam filter of your institution may be blocking it. Have the sending address allowed, or use a personal Gmail address to receive |
-| Not there at 7 in the morning | On days without new papers no mail is sent. On some days GitHub starts its scheduled runs late, by several hours in the first days of a new repository. The mail goes out with the run that comes late. If this happens often, add the [doorbell](#add-the-doorbell) |
+| Not there at 7 in the morning | On days without new papers no mail is sent. GitHub often starts its scheduled runs a few hours late, and the mail goes out with the run that comes late. To get it at 7, add the [morning alarm](../README.md#step-7-do-you-want-the-mail-at-7-sharp-optional). If you have it already, open its project in [Apps Script](https://script.google.com) and look for the line `morning` under ⏰ **Triggers**. If it is not there, press **▷ Run** again |
 | No reply to a mail request | Check that you wrote from an address in `DIGEST_TO` (or `INBOX_ALLOW`), and that the time of the next automatic run has passed. The line `Mail requests:` in the result of the run gives the reason |
 | The reply says `Your interests could not be changed` | The reply gives the reason. If you use themes, you need a line `theme: name` |
 
