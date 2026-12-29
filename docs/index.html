@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- The shell of the click-through setup page. The screens and drawings are in setup/, the texts for the AI in requests.js (taken from README.md, so do not edit that file by hand).
+     GitHub Pages of the sharing repository (Settings → Pages → main, /docs) serves this folder as it is. -->
+<html lang="en" translate="no" data-template="uihyn/PaperDigest-template-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page handles a key and a password, so it runs only the files of this folder and connects only to GitHub and Europe PMC (the paper search) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://www.ebi.ac.uk; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Set up PaperDigest</title>
+<meta name="description" content="New papers in your field, in your inbox at 7 every morning. Answer a few questions and press the button.">
+<meta property="og:title" content="Set up PaperDigest">
+<meta property="og:description" content="New papers in your field, in your inbox at 7 every morning. Answer a few questions and press the button.">
+<meta property="og:image" content="https://uihyn.github.io/PaperDigest-template-en/setup/card.jpg">
+<link rel="icon" href="setup/plane.svg">
+<link rel="stylesheet" href="setup/style.css">
+</head>
+<body>
+<main id="guide">
+  <header>
+    <div class="brand"><img src="setup/plane.svg" alt="">PaperDigest<button id="float" type="button" hidden>Put at the side</button></div>
+  </header>
+  <section id="screen"><noscript><h1>Please turn on JavaScript</h1><p class="note">If you cannot, use the <a href="https://github.com/uihyn/PaperDigest-template-en#readme">written guide</a>.</p></noscript></section>
+  <div id="strip" role="status" hidden></div>
+  <footer><button id="back" type="button" hidden>Back</button><button id="main" type="button" hidden></button></footer>
+</main>
+<aside id="stage">
+  <div id="beside"><p><b>The guide is in its own window.</b> Follow along there. If you close this tab, the guide closes too.</p><button id="home" type="button">Bring the guide back into this tab</button></div>
+</aside>
+<script src="setup/vendor/nacl-fast.min.js"></script>
+<script src="requests.js"></script>
+<script src="setup/lib.js"></script>
+<script src="setup/map.js"></script>
+<script src="setup/scenes.js"></script>
+<script src="setup/app.js"></script>
+</body>
+</html>

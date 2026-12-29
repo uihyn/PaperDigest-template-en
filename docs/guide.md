@@ -390,16 +390,18 @@ A colleague does not use your repository. They make **their own repository** fro
   ```text
   This is a free program that mails you the new papers in your field every morning.
   If you use ChatGPT, Gemini or Claude, it also summarizes them with your research in mind.
-  You set it up once in the web browser of a computer, with nothing to install (about 40 minutes).
 
-  Open the address below and follow the page from step 1. You do not need to know GitHub.
-  https://github.com/uihyn/PaperDigest-template-en#readme
+  Open the address below on a computer, answer the questions and press the blue button. You do not need to know GitHub.
+  https://uihyn.github.io/PaperDigest-template-en/
   ```
 
-The shared repository is public, so anyone can open it without an invitation. If your colleague sees a 404 page, it has been made private, and its owner has to invite them as described below.
+In Chrome or Edge the guide floats in a small window at the side of the screen, which makes it easy to follow. In other browsers the guide is on the left, and the real GitHub and Google windows open to the right of it. The written instructions are on the [front page of the shared repository](https://github.com/uihyn/PaperDigest-template-en#readme).
+
+The shared repository and the setup page are public, so anyone can open them without an invitation. If your colleague sees a 404 page, the page has been turned off or the repository has been made private. Its owner then turns it on or invites them, as described below.
 
 <details><summary>If you own the shared repository</summary>
 
+- **Turn on the setup page (once):** in the [Pages settings](https://github.com/uihyn/PaperDigest-template-en/settings/pages), choose **Deploy from a branch** as the **Source**, pick **main** and **/docs** as the **Branch**, and press **Save**. After a minute or two, `https://uihyn.github.io/PaperDigest-template-en/` opens. If you make the repository private, a free account closes the page too.
 - **Invite people while it is private:** ask your colleague for their GitHub username. On the [Collaborators page](https://github.com/uihyn/PaperDigest-template-en/settings/access), press **Add people** and enter it. Your colleague presses **View invitation** in the mail from GitHub, and **Accept invitation** on the page that opens. An invited person can also change files in the shared repository, so press **Remove** once they have finished step 2. Their own repository stays.
 - **Switch between public and private:** on the [settings page](https://github.com/uihyn/PaperDigest-template-en/settings), at the bottom under **Danger Zone**, press **Change visibility**. If you make it private, only people you invite can see the instructions.
 - Automatic runs are turned off in the shared repository. They have to be on in your colleague's repository. If they see **Enable workflow**, tell them to press it.
