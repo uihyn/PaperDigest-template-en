@@ -2,9 +2,14 @@
 
 Finds the **new papers in your field and mails them to you at 7 every morning**. If you use an AI (ChatGPT, Gemini, Claude), it also scores each paper against your own research and summarizes it.
 
-> [!IMPORTANT]
-> **New here? Just follow this page from top to bottom.** You do not need to know GitHub, and you can ignore the list of files above.
-> When a question comes up, open the answer that fits you (👉) and do only the boxes inside it. Already set up? Go to the [guide](docs/guide.md).
+<a href="https://uihyn.github.io/PaperDigest-template-en/"><img src="docs/pictures/setup-button.svg" width="360" alt="Set it up with clicks: opens the setup page"></a>
+
+**New here? Just press this button, on a computer.** A small guide stays at the side of your screen and shows you, one thing at a time, what to press on the real GitHub and Google pages. It saves your interests and sends the first mail for you. You do not need to know GitHub. It works best in Chrome or Edge.
+Already set up? Go to the [guide](docs/guide.md).
+
+> [!NOTE]
+> If the button does not open, or if you prefer to read, follow the steps below. They do the same thing.
+> When a question comes up, open the answer that fits you (👉) and do only the boxes inside it. You can ignore the list of files above.
 
 <details><summary>See what the mails look like first</summary>
 
