@@ -1,7 +1,7 @@
 # PaperDigest
 
 A program that finds the new papers in a field every day and mails them. The ratings and summaries in the mails (daily, weekly, monthly, quarterly) are written by the subscription or chat of the AI the user has (Claude, ChatGPT, Gemini).
-The setup instructions (for people new to GitHub) are the front page of the repository, `README.md`. Explanations for after the setup are in `docs/guide.md`.
+The setup instructions (for people new to GitHub) are the click-through setup page (`docs/index.html`) and the front page of the repository, `README.md`. Explanations for after the setup are in `docs/guide.md`.
 The procedure for ratings and summaries is `.claude/skills/paper-review/SKILL.md`, the one for filling in, reviewing and editing interests is `.claude/skills/interests/SKILL.md`,
 and the one for updating the table of impact factors once a year is `.claude/skills/journal-if/SKILL.md`.
 This file and the procedures are the same for every AI. `.agents/`, which Codex and Antigravity read, only holds short notes that point here (never keep a procedure in two places).
@@ -55,12 +55,21 @@ This file and the procedures are the same for every AI. `.agents/`, which Codex 
 - `paperdigest/wake.py`: `review collect`. If today's papers are not collected yet before dawn, it wakes Actions with `gh` and waits (Actions always does the collecting). An AI of way 2 cannot wake it.
 - `paperdigest/render.py`, `mailer.py`: the HTML and text of the mails (and of replies to mail requests), sending by SMTP.
 - Mail requests: `paperdigest/inbox.py` (reads the inbox by IMAP, does not open it if the only recipient is the sending account, checks the sender, commits interests.md on top of the latest remote main, replies), `mailcmd.py` (reads lines such as 'keyword: …'), `edit.py` (adds and removes lines and keeps the shape of interests.md), `lookup.py` ('find': searches Europe PMC right away). `tools/gmail-doorbell.gs` is an optional Apps Script that wakes Actions when a new mail arrives, and every morning around 06:50 (for days when GitHub starts scheduled runs hours late).
+- The setup page: `docs/index.html` (a shell, one per language) and `docs/setup/` (code and pictures that both languages share). A static page served by GitHub Pages of the shared repository, without a server.
+  The guide floats in a small window that always stays on top (Document Picture-in-Picture, in Chrome and Edge; in other browsers it is on the left of the tab), and the real GitHub, Google and AI windows open in the free space next to it. The tab behind always shows the same drawing of how the program works; only the mark of the part being set up moves.
+  `app.js` (the screens, their order, the floating window, and what the page does with the key: `work`), `lib.js` (reading and filling in interests, locking secrets, requests to GitHub; nothing about the screens), `map.js` (the drawing of how the program works), `scenes.js` (what to do in the GitHub and Google windows, and the folded example drawings: change only this file when those pages change), `vendor/` (tweetnacl 1.0.3 unchanged, public domain).
+  The texts it copies for people (`docs/requests.js`) come from README.md and the blank interests form. Make them again only with `python3 tests/test_docs.py --write`.
+  The automatic setup runs in the browser, with a GitHub key that the person makes for that one repository and for one day. The key and the app password are kept only in `secret`, which is gone when the window closes: never in storage, addresses, records or error messages. The page loads no code of others and calls no other addresses (CSP).
+  It asks before it replaces interests or secrets that are already there. The way without a key, and the ways without an AI or with a free account, must also lead to the end.
+  When 'Send now' is done, `run.leave_result` uploads the result at once (`last` in `state.json`: mails sent, papers found, the names of the reasons why a mail was not sent), and the page reads it and shows what to do next.
 - The records are on the `data` branch (Actions attaches it at `.data/`). Do not commit records to main, and do not edit them by hand.
   Actions soon moves and deletes the answers saved in `review/` on main.
 
 ## Instructions for users
 - The readers are researchers who are new to GitHub. They make their own repository from the shared one (Use this template), so leave out anything that concerns only one person.
-- `README.md` is what people see when they open the repository, and the only document to read first. Do not put other instructions at the top level (people would not know where to start).
+- People do not read much, they press buttons (feedback from colleagues, 2026-12-29). So the first instructions are the setup page, with one thing to do per screen, few words and one big button. If something needs more explanation, use a picture or let the page do it, rather than more text.
+- Keep to this on the setup page (feedback from someone who tried it, 2026-12-29): the first screen says what the page is for, why it is needed and how to use it. There is no practice mode; people follow along in the real windows. Typing or going on never redraws or moves anything else. When something has to be done in the other window first, the button is an outlined "Done", and the box to paste into appears only after copying.
+- `README.md` is the only document people see when they open the repository. At the top is the button that opens the setup page, and below it the same steps in writing. Do not put other instructions at the top level (people would not know where to start).
   Each step asks a question, and people open the answer that fits them (a 👉 fold) and see only the boxes they have to do. Never tell people to create an account they may already have.
   It also asks which AI they use: do not assume one, and show only the boxes for the AI they choose. Keep a way for people who have only a free account.
   One action per box, buttons in bold, a link that opens the right page, and at the end of each step what it looks like when they can go on (✅). Long explanations go into an 'If you get stuck' fold or into `docs/guide.md`.
@@ -72,5 +81,5 @@ This file and the procedures are the same for every AI. `.agents/`, which Codex 
 ## Checks
 - Tests: `python3 -m unittest discover -s tests` (plays through a day and a week in temporary git repositories, without a network).
   They use `tests/fixtures/` and the default settings. Of `interests.md`, `config.toml` and `journal-IF.md`, which differ from person to person, they only check that they can be read (so the tests also pass in a repository made from the template).
-- Previews of the mails: `python3 tests/preview.py` → `preview/*.html`.
+- Previews of the mails: `python3 tests/preview.py` → `preview/*.html`. The setup page is there too, in one file, as `preview/setup.html` (it does the real setup, just like the page on the web).
 - A real search: Actions → PaperDigest → Run workflow → `Check` (sends no mail).
