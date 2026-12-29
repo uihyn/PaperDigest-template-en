@@ -5,8 +5,8 @@
  * has arrived it wakes GitHub Actions (PaperDigest → Automatic). Replies to 'keyword: …' and 'find: …' mails then come within minutes.
  * Without it, mail requests are read by the automatic runs, eight times a day (so a reply can take a few hours).
  *
- * Morning alarm: it also wakes Actions once every morning around 06:50 (Apps Script keeps to within 15 minutes). The daily mail then
- * goes out at about 07:00 even on days when GitHub starts its scheduled runs hours late (woken between 06:35 and 07:00, the program collects the papers and waits until 07:00).
+ * Morning alarm: it also wakes Actions once every morning around 06:45 (Apps Script keeps to within 15 minutes). The daily mail then
+ * goes out at about 07:00 even on days when GitHub starts its scheduled runs hours late (woken between 06:30 and 07:00, the program collects the papers and waits until 07:00).
  *
  * All it does is wake the program. It does not read the text of your mails and sends none of it to GitHub (Actions reads the mails itself).
  *
@@ -21,8 +21,8 @@ const REPO = 'OWNER/PaperDigest';         // ← your repository (GitHub usernam
 const WORKFLOW = 'paper-digest.yml';
 const SEARCH = 'in:inbox newer_than:1d';  // the inbox of the last day. If the account gets other mails too: 'in:inbox newer_than:1d from:your-everyday-address'
 const TIMEZONE = 'America/New_York';      // ← the same as timezone in .github/workflows/paper-digest.yml
-const MORNING_HOUR = 6;                   // morning alarm: 10 minutes before the mail time (send_time in config.toml).
-const MORNING_MINUTE = 50;                //   For 07:00 that is 6:50. Run setup again after a change
+const MORNING_HOUR = 6;                   // morning alarm: 15 minutes before the mail time (send_time in config.toml).
+const MORNING_MINUTE = 45;                //   For 07:00 that is 6:45. Run setup again after a change
 
 /** Run once: starts ring every 5 minutes and morning every morning, and looks at the inbox right now. */
 function setup() {
