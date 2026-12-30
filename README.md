@@ -38,6 +38,7 @@ It searches the journal articles in PubMed and the preprints on servers such as 
 | 6 | [Does it work?](#step-6-does-it-work) | 10 min |
 | 7 | [Do you want the mail at 7 sharp?](#step-7-do-you-want-the-mail-at-7-sharp-optional) (optional) | 5–10 min |
 | 8 | [Do you want AI summaries?](#step-8-do-you-want-ai-summaries-optional) (optional) | 3–15 min |
+| 9 | [How many papers may one mail hold?](#step-9-how-many-papers-may-one-mail-hold-optional) (optional) | 1 min |
 
 Three things before you start:
 
@@ -535,6 +536,36 @@ Whichever AI you use, you can always follow **I only have a free account** above
 
 </details>
 
+## Step 9. How many papers may one mail hold? (optional)
+
+At first there is no limit, so you get every paper it finds. If the mails are too long, you can set a maximum for each kind of mail. Either way, the papers with the highest scores come first.
+
+<details><summary>👉 <b>Send me all of them</b></summary>
+
+You are all set. You can also read the mails for a while and set a maximum later.
+
+</details>
+
+<details><summary>👉 <b>Set a maximum</b></summary>
+
+- [ ] Open [edit `config.toml`](../../edit/main/config.toml).
+- [ ] `max_papers = 0` is in four places. Replace the `0` with the number you want. If you are not sure, use the number we suggest.
+
+  | Where | Mail | We suggest |
+  |---|---|---|
+  | `[daily]` | Daily (every morning) | 15 |
+  | `[weekly]` | Weekly (Mondays) | 5 |
+  | `[monthly]` | Monthly (the 1st) | 10 |
+  | `[quarterly]` | Quarterly (every three months) | 10 |
+
+- [ ] Press **Commit changes...** at the top right, and **Commit changes** once more in the window that opens.
+
+A mail that you leave at `0` has no limit.
+
+</details>
+
+✅ If you set a number, the next mail holds no more papers than that. If some are left out, a line at the end of the list says how many.
+
 ## After the setup
 
 | What you want to do | Where |
@@ -542,7 +573,7 @@ Whichever AI you use, you can always follow **I only have a free account** above
 | Change your interests or search for papers by sending a mail | [Mail requests](docs/guide.md#mail-requests) |
 | Rules for keywords, a separate mail for each field | [Write your interests](docs/guide.md#write-your-interests) |
 | Switch to another AI, summarize a mail that came without summaries | [Get AI summaries](docs/guide.md#get-ai-summaries) |
-| Change the mail time, the number of papers or who gets the mails | [Change the settings](docs/guide.md#change-the-settings) |
+| Change the mail time, the maximum number of papers or who gets the mails | [Change the settings](docs/guide.md#change-the-settings) |
 | No mail, or something looks wrong | [When something goes wrong](docs/guide.md#when-something-goes-wrong) |
 | Tell a colleague about it | [Share it with others](docs/guide.md#share-it-with-others) |
 | Pause it or stop for good | [Pause or stop](docs/guide.md#pause-or-stop) |
@@ -554,7 +585,7 @@ You only ever edit two or three files. Leave the rest as it is.
 | File | What it is |
 |---|---|
 | [`interests.md`](interests.md) | **The file you edit.** Your research summary, keywords and authors to follow |
-| [`config.toml`](config.toml) | **Now and then.** Mail time and number of papers |
+| [`config.toml`](config.toml) | **Now and then.** Mail time and the maximum number of papers |
 | [`journal-IF.md`](journal-IF.md) | Table of official journal impact factors. You can leave it empty |
 | [`docs/guide.md`](docs/guide.md) | Explanations to look up after the setup |
 | `paperdigest` `tests` `tools` `.github` `.claude` `.agents` | The program and its tests, the automatic runs, and the rules that AIs read |
