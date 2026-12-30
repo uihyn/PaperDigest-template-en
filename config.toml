@@ -8,6 +8,7 @@ send_time = "07:00"        # when the daily and periodic mails go out (to change
 
 [daily]                    # Daily new papers: every morning, the new papers that match your interests
 enabled = true
+max_papers = 0             # most papers in one mail. 0 = no limit (we suggest 15 if you want one). The highest scores go in first, and papers beyond the number are left out
 max_cards = 15             # most papers shown as a card (the others as a title only)
 min_card_score = 3         # papers with an interest score (out of 20) below this appear as a title only
 send_when_empty = false    # send a mail on days without new papers too
@@ -16,14 +17,17 @@ summaries = 10             # most papers an AI (Claude, ChatGPT, Gemini) summari
 [weekly]                   # Weekly top papers: last week's must-read papers (rated and summarized by an AI)
 enabled = true
 weekday = "Mon"
-papers = "2-5"
+max_papers = 0             # most papers in one mail. 0 = no limit (we suggest 5 if you want one)
+papers = "2-5"             # how many must-read papers the AI summarizes and the mail shows as cards (the others as a title only)
 
 [monthly]                  # Monthly top papers: on the 1st, last month's must-read papers
 enabled = true
+max_papers = 0             # 0 = no limit (we suggest 10 if you want one)
 papers = "3-10"
 
 [quarterly]                # Quarterly top papers: Jan 1, Apr 1, Jul 1 and Oct 1, last quarter's must-read papers
 enabled = true
+max_papers = 0             # 0 = no limit (we suggest 10 if you want one)
 papers = "10"
 
 [review]                   # AI ratings and summaries for the periodic mails
