@@ -40,7 +40,7 @@ Under each `## Heading`, one `- item` per line. The program does not read lines 
 | `## Research claims` | One per line (hypotheses) | `- piRNAs recognize targets through imperfect pairing` |
 | `## Keywords` | Words that mean the same go on one line, separated by commas. `*` at the end stands for every word that starts like this (single words only) | `- P granule, germ granule` |
 | | With `(with: …)` at the end, it counts only when one of those words is in the title or abstract too | `- PIWI (with: piRNA, germline)` |
-| | With `name:` in front, the mail groups papers under that name | `- Nuclear RNAi: NRDE-2, HRDE-1 (with: elegans)` |
+| | With `name:` in front, the mail shows that name | `- Nuclear RNAi: NRDE-2, HRDE-1 (with: elegans)` |
 | `## Authors to follow` | Name (the PubMed form works too), with `(with: …)` for a common one | `- Julie M. Claycomb`, `- Lee HC (with: piRNA)` |
 | `## Exclude` | Papers with these words are left out, unless one of the `(unless: …)` words is there too | `- cancer, tumor (unless: germline)` |
 | `## Mails` | (In a theme) daily, weekly, monthly, quarterly, all, none (all, if left out) | `- daily, weekly` |
