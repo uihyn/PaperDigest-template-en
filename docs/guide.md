@@ -23,7 +23,8 @@ Look things up here after the setup. For the setup itself, follow the [front pag
 | Summarize a mail that came without summaries | Upload the file attached to the mail to an AI chat and send `Do what the attached file says` ([how](#get-ai-summaries)) |
 | Have an AI review your interests | Paste your current `interests.md` below the request in [step 3 of the front page](../README.md#step-3-which-papers-should-it-find), and send it |
 | Change who gets the mails | The pencil next to `DIGEST_TO` on the [secrets page](../../../settings/secrets/actions). Separate several addresses with commas (they do not see each other's address) |
-| Change the mail time or the number of papers | [Change the settings](#change-the-settings) |
+| Set a maximum number of papers per mail | `max_papers` in [`config.toml`](../../../edit/main/config.toml) ([how](../README.md#step-9-how-many-papers-may-one-mail-hold-optional)) |
+| Change the mail time | [Change the mail time](#change-the-mail-time) |
 | Run it by hand | **Run workflow** on the [PaperDigest page under Actions](../../../actions/workflows/paper-digest.yml) (see the table below) |
 | Pause it, start it again | **Disable workflow** on the same page. Turn off the scheduled AI task and the alarm as well ([steps](#pause-it)) |
 | Stop for good | Delete the scheduled AI task, the alarm, the repository and the app password, in that order ([steps](#stop-for-good)) |
@@ -47,6 +48,8 @@ The sender is **PaperDigest**, and all mails are set for 7 in the morning in [yo
 | **Weekly top papers** | Mondays | Last week's 2–5 must-read papers and the key topics |
 | **Monthly top papers** | The 1st of the month | Last month's 3–10 must-read papers |
 | **Quarterly top papers** | Jan 1, Apr 1, Jul 1, Oct 1 | Last quarter's 10 must-read papers |
+
+Every mail starts with the highest score. That is the AI score, or the interest score in mails without an AI rating. At first there is no limit on the number of papers. If you [set a maximum](../README.md#step-9-how-many-papers-may-one-mail-hold-optional), the mail stops there, counting papers that appear as a title only, and a line at the end of the list says how many were left out. Papers left out of a daily mail can still make it into the weekly, monthly and quarterly mails.
 
 What the cards show:
 
@@ -247,9 +250,11 @@ Open [edit `config.toml`](../../../edit/main/config.toml), change the value, and
 | What you want to change | Which line |
 |---|---|
 | Who gets the mails | Not in this file: the pencil next to the [secret](../../../settings/secrets/actions) `DIGEST_TO`. Separate several addresses with commas |
-| Turn a periodic mail off, or change its number of papers | `enabled = false` and `papers = "2-5"` under `[weekly]`, `[monthly]` and `[quarterly]` |
+| Maximum number of papers per mail | `max_papers` under `[daily]`, `[weekly]`, `[monthly]` and `[quarterly]`. It starts at `0`, which means no limit. If you want one, we suggest 15, 5, 10 and 10, in that order |
+| How many papers get a card (the others appear as a title only) | `max_cards = 15` under `[daily]`. In the periodic mails it is `papers = "2-5"`, the number of must-read papers the AI summarizes |
+| Turn a periodic mail off | `enabled = false` under `[weekly]`, `[monthly]` and `[quarterly]` |
 | Day of the weekly mail | `weekday = "Mon"` under `[weekly]` |
-| How many papers are summarized each day, or no daily summaries | `summaries = 10` under `[daily]` (0 turns them off) |
+| How many papers the AI summarizes each day, or no daily summaries | `summaries = 10` under `[daily]` (0 turns them off) |
 | Get a mail on days without new papers too | `send_when_empty = true` under `[daily]` |
 | Leave out preprints | `preprints = false` under `[search]` |
 | Name of the sender | `sender_name` under `[mail]` |
@@ -318,7 +323,7 @@ This keeps your repository and settings as they are. Turn off only what you have
 - [ ] Turn the scheduled AI task on again.
 - [ ] If you added the alarm or the doorbell, open its project and press **▷ Run**. For the doorbell, choose `setup` in the list of functions at the top first. The lines come back.
 
-The next daily mail also brings the papers that came out during the pause, up to the last 30 days. To get them right away, run `Send now` under **Run workflow**.
+The next daily mail also brings the papers that came out during the pause, up to the last 30 days (if you set a maximum, the highest scores up to that number). To get them right away, run `Send now` under **Run workflow**.
 
 ### Stop for good
 
