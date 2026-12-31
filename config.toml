@@ -4,9 +4,9 @@
 #   The time zone is not here but in .github/workflows/paper-digest.yml ('Change the time zone' in docs/guide.md).
 
 language = "en"            # language of the mails and messages
-send_time = "07:00"        # when the daily and periodic mails go out (to change it, see 'Change the mail time' in docs/guide.md)
+send_time = "07:00"        # when the mails go out. 8 in the evening is "20:00" (if you use the alarm or a scheduled AI task, move them too: 'Change the mail time' in docs/guide.md)
 
-[daily]                    # Daily new papers: every morning, the new papers that match your interests
+[daily]                    # Daily new papers: every day, the new papers that match your interests
 enabled = true
 max_papers = 0             # most papers in one mail. 0 = no limit (we suggest 15 if you want one). The highest scores go in first, and papers beyond the number are left out
 max_cards = 15             # most papers shown as a card (the others as a title only)
@@ -32,7 +32,7 @@ papers = "10"
 
 [review]                   # AI ratings and summaries for the periodic mails
 must_read_score = 7        # AI score (0 to 10) for a must-read paper. If there are too few, the next best fill up (4 points or more only)
-wait_until = "18:00"       # how long a periodic mail waits for the AI on the mail date. After that the candidates go out first (without any earlier summaries it does not wait, but sends in the morning)
+wait_until = "18:00"       # how long a periodic mail waits for the AI on the mail date. After that the candidates go out first (without any earlier summaries it does not wait). A time before send_time counts as 4 hours after send_time
 candidates = 40            # most candidates the AI rates
 full_text = 10             # for how many of the best candidates the full text is fetched in advance
 
