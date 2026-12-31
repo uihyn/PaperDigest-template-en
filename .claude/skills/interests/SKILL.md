@@ -51,7 +51,7 @@ Under each `## Heading`, one `- item` per line. The program does not read lines 
   and shared words with the research summary, topics, claims and keywords 0–5. Papers by authors to follow are never excluded.
 - Themes: everything below a line `# Theme: name` is one theme, and what stands above the first `# Theme:` line is shared by all themes. Each theme gets its own mail.
   Every theme needs at least one keyword or author to follow. Authors usually belong in the theme they fit (in the shared part they appear in every theme's mail).
-  A theme with a new name counts as a new theme (its earlier weekly scores can no longer be used for the monthly and quarterly mails).
+  When the file is divided or a theme gets a new name, the next run carries the earlier papers and AI scores over to the new name (`paperdigest/themes.py`).
 
 ## How to fill it in
 
@@ -70,6 +70,7 @@ Under each `## Heading`, one `- item` per line. The program does not read lines 
    If the surname is common (Lee, Kim, Park, Wang, Li, Zhang, Chen, Liu, Smith …) or the name is short, add `(with: 2–4 topic words)`.
 6. **Exclude** only when noise from another field that uses the same words is obvious, and add `(unless: …)` so that papers from the user's own field stay in. If you are not sure, leave it empty.
 7. If the file mixes separate fields (other organisms, other subjects), ask whether to divide it with `# Theme: name` (each theme then gets its own mail). Only ask. Do not divide it before the user decides.
+   If the user gives names for the topics and wants a separate mail for each, they have decided. Use exactly those names, and fill in the research summary, topics, keywords and authors of each theme separately.
 8. Size: the line 'Search' of `python3 -m paperdigest interests` should show 8 queries or fewer (usually about 100 terms and 20 authors in all).
    More makes collecting slow and prone to errors of the search server (Europe PMC).
 9. Delete the empty items (`- `) that are left over. Keep the `>` explanations and the order of the `## headings`.

@@ -8,12 +8,14 @@ description: Use to rate the candidate papers of a PaperDigest daily or periodic
 This repository (PaperDigest) collects new papers every day with GitHub Actions and mails them. The ratings and summaries in the mails are written without any API,
 by the subscription or chat of the AI that the owner of the repository uses (Claude, ChatGPT, Gemini). Never add an API key or code that calls an AI API.
 
-| Mail | Mail date (07:00) | Which papers | Which get a summary (as it comes) |
+| Mail | Mail date | Which papers | Which get a summary (as it comes) |
 |---|---|---|---|
-| Daily `daily-<mail date>` | Every day | Collected before dawn that day | 4 points or more, and papers by authors to follow, up to 10 |
+| Daily `daily-<mail date>` | Every day | Collected before that day's mail | 4 points or more, and papers by authors to follow, up to 10 |
 | Weekly `weekly-<mail date>` | Mondays | Collected last week, Monday to Sunday | 2–5 must-read papers |
 | Monthly `monthly-<mail date>` | The 1st of the month | Last month | 3–10 must-read papers |
 | Quarterly `quarterly-<mail date>` | Jan 1, Apr 1, Jul 1, Oct 1 | Last quarter | 10 must-read papers |
+
+All mails go out at `send_time` in `config.toml` (07:00 as it comes).
 
 There are three situations.
 
@@ -74,7 +76,7 @@ and papers by authors to follow even when they score low ('other papers by autho
      When it says that the papers are collected, look at `review pending` again. If it says there is no point in waiting longer, or if it is still not finished after twenty calls, stop running
      `review collect` and do only the mails that `review pending` lists (if there are none, there is nothing to do).
    - If it says "No mail is waiting", change no files, answer in one line that there was nothing to do, and finish.
-   - If there are several, do steps 2–6 for each, one at a time, in the order shown. **The daily mail comes first**: it has to be pushed before 07:00 to be in that day's mail.
+   - If there are several, do steps 2–6 for each, one at a time, in the order shown. **The daily mail comes first**: it has to be pushed before the mail goes out to be in that day's mail.
 2. Run `python3 -m paperdigest review start <name>`. It prints my research, the rules for picking, and every candidate (title, authors, source, abstract),
    and makes the template `review/<name>.json`. If a candidate has a line `Full text: .data/fulltext/….txt`, read that file (start with the candidates likely to score high).
 3. Fill in `score` (a whole number from 0 to 10) and `reason` (one line in English) for **every candidate** in `scores`. For a periodic mail, scores from earlier mails are already there (`from`).
@@ -93,8 +95,8 @@ and papers by authors to follow even when they score low ('other papers by autho
 
 After the push, GitHub Actions moves the summary into the records and deletes the branch if it held only summaries.
 
-- The daily mail goes out at 07:00. If the summary is not there by then, the mail is sent with sentences picked from the abstracts. A daily summary that comes late is not mailed again. The weekly mail uses its ratings.
-- A periodic mail goes out with its summary at 07:00 on the mail date (or with the next run, if that time has passed). If there is no summary by then, the program waits until 18:00 (or does not wait at all,
+- The daily mail goes out at the set time (`send_time`). If the summary is not there by then, the mail is sent with sentences picked from the abstracts. A daily summary that comes late is not mailed again. The weekly mail uses its ratings.
+- A periodic mail goes out with its summary at the same time on the mail date (or with the next run, if that time has passed). If there is no summary by then, the program waits until `wait_until` (18:00 as it comes) (or does not wait at all,
   if no summary has come on time in the last month or so) and sends a list of candidates first. If the summary comes later, a mail with it follows.
 
 ### What review/<name>.json looks like
