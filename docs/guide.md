@@ -8,8 +8,9 @@ Look things up here after the setup. For the setup itself, follow the [front pag
 - [Write your interests](#write-your-interests)
 - [Mail requests](#mail-requests): change your interests and search by mail
 - [Add the doorbell](#add-the-doorbell): replies to mail requests within minutes
-- [Change the settings](#change-the-settings)
+- [Change the settings](#change-the-settings): interests, time, number of papers, who gets the mails
 - [Pause or stop](#pause-or-stop)
+- [Privacy and keys](#privacy-and-keys): who can see what, why, and how to end a key
 - [What it costs](#what-it-costs)
 - [When something goes wrong](#when-something-goes-wrong)
 - [Share it with others](#share-it-with-others)
@@ -18,13 +19,13 @@ Look things up here after the setup. For the setup itself, follow the [front pag
 
 | What you want to do | Where |
 |---|---|
+| Change your interests, the time, the number of papers or the address | **Change settings** at the bottom of any mail, or [this page](https://uihyn.github.io/PaperDigest-template-en/#settings) ([more](#change-the-settings)) |
+| Divide your interests into several research topics | **Add a research topic** under **Interests** in **Change settings** ([more](#divide-into-themes)) |
 | Add or remove keywords and researchers | Send a mail with `keyword: …` to the sending Gmail ([how](#mail-requests)), or [edit `interests.md`](../../../edit/main/interests.md) |
 | Search for recent papers on a topic right now | Send a mail with `find: piRNA, aging` to the sending Gmail |
 | Summarize a mail that came without summaries | Upload the file attached to the mail to an AI chat and send `Do what the attached file says` ([how](#get-ai-summaries)) |
 | Have an AI review your interests | Paste your current `interests.md` below the request in [step 3 of the front page](../README.md#step-3-which-papers-should-it-find), and send it |
-| Change who gets the mails | The pencil next to `DIGEST_TO` on the [secrets page](../../../settings/secrets/actions). Separate several addresses with commas (they do not see each other's address) |
-| Set a maximum number of papers per mail | `max_papers` in [`config.toml`](../../../edit/main/config.toml) ([how](../README.md#step-9-how-many-papers-may-one-mail-hold-optional)) |
-| Change the mail time | [Change the mail time](#change-the-mail-time) |
+| Change who gets the mails by hand | The pencil next to `DIGEST_TO` on the [secrets page](../../../settings/secrets/actions). Separate several addresses with commas (they do not see each other's address) |
 | Run it by hand | **Run workflow** on the [PaperDigest page under Actions](../../../actions/workflows/paper-digest.yml) (see the table below) |
 | Pause it, start it again | **Disable workflow** on the same page. Turn off the scheduled AI task and the alarm as well ([steps](#pause-it)) |
 | Stop for good | Delete the scheduled AI task, the alarm, the repository and the app password, in that order ([steps](#stop-for-good)) |
@@ -40,7 +41,7 @@ These are the choices in **Run workflow**.
 
 ## The mails you get
 
-The sender is **PaperDigest**, and all mails are set for 7 in the morning in [your time zone](#change-the-time-zone). GitHub often starts a few hours late, so if you want them at 7 sharp, add the [morning alarm](../README.md#step-7-do-you-want-the-mail-at-7-sharp-optional).
+The sender is **PaperDigest**, and all mails are set for 7 in the morning in [your time zone](#change-the-time-zone) until you [choose another time](#change-the-mail-time). GitHub often starts a few hours late, so if you want them exactly on time, add the [alarm](../README.md#step-7-what-time-should-the-mail-come-optional).
 
 | Mail | When | What is in it |
 |---|---|---|
@@ -65,7 +66,7 @@ What the cards show:
 
 | Way | Which AI | How it works |
 |---|---|---|
-| **Scheduled task in the repository** | Claude Code, Gemini (Antigravity) | Opens your repository before dawn, reads the papers and pushes the summaries |
+| **Scheduled task in the repository** | Claude Code, Gemini (Antigravity) | Opens your repository before the mail goes out, reads the papers and pushes the summaries |
 | **Scheduled task that reads a request** | An AI that can read GitHub, such as ChatGPT | Reads [`ai/request.md`](../../../blob/data/ai/request.md), which the program rewrites every day, and saves its answer. If it cannot save, it writes the answer in the chat |
 | **Attached file** | Any chat that takes files, free ones too | You upload `papers-for-ai-….txt` from a mail that came without summaries and send `Do what the attached file says` |
 
@@ -76,9 +77,9 @@ What the cards show:
 
 **When a summary is late or missing**
 
-- The daily mail does not wait. It goes out at 7:00 with sentences picked from the abstracts, and has the box **Get AI summaries** and an attached file at the bottom.
+- The daily mail does not wait. It goes out on time with sentences picked from the abstracts, and has the box **Get AI summaries** and an attached file at the bottom.
 - If ChatGPT saves its answer late, or if you paste an answer from a chat later, a second mail called `Daily new papers with summaries: 4 · …` arrives. A daily summary that a Claude or Gemini task pushes late is not mailed again. The next weekly mail uses it.
-- Without a summary, a periodic mail goes out as a list of candidates, such as `Weekly top papers (candidates): 5 · …`. If summaries have arrived on time during the last month, the program first waits until 6 in the evening. If the summary comes later, a mail with it follows.
+- Without a summary, a periodic mail goes out as a list of candidates, such as `Weekly top papers (candidates): 5 · …`. If summaries have arrived on time during the last month, the program first waits until 6 in the evening (or about 4 hours, if your mails come in the evening). If the summary comes later, a mail with it follows.
 
 ### Switch to another AI
 
@@ -123,7 +124,9 @@ Changes count from the next run. Run `Check` after a change to see right away wh
 
 ### Divide into themes
 
-If you work in several fields, divide the file with lines `# Theme: name`. Each theme gets its own mail (`Daily new papers: 4 · Dec 18 · Mitophagy`).
+If you have several research topics, divide your interests into themes. Each theme has its own keywords, its own authors to follow, its own research summary for the AI to rate against, and its own mail (`Daily new papers: 4 · Dec 18 · Mitophagy`). GitHub, Gmail and the alarm are shared, so you do not need a second copy of the program. If your topics are close to each other, it is better to keep them as one and just add keywords.
+
+In [Change settings](https://uihyn.github.io/PaperDigest-template-en/#settings), open **Interests** and press **Add a research topic**. It asks for the name and divides the file for you. You can also rename and remove topics there. To do it by hand, divide `interests.md` with lines `# Theme: name`.
 
 ```markdown
 # Theme: Mitophagy
@@ -143,7 +146,9 @@ We study PINK1-Parkin mitophagy in models of Parkinson's disease.
 ```
 
 - What you write above the first `# Theme:` line, for example exclusions, counts for every theme.
+- Every theme needs at least one keyword or author to follow.
 - With `## Mails` you get only the mails you list (daily, weekly, monthly, quarterly). Without it you get them all.
+- If you divide your interests later or rename a theme, earlier papers and AI scores carry over to the new name.
 
 ### Let an AI edit the file in your repository
 
@@ -206,10 +211,12 @@ The reply comes with the next automatic run, around **04:47 · 06:47 · 08:47 ·
 
 ## Add the doorbell
 
-Google's free Apps Script can do two things for you (10 minutes, optional). If all you want is the morning mail on time, use the [morning alarm](../README.md#step-7-do-you-want-the-mail-at-7-sharp-optional), which is simpler.
+Google's free Apps Script can do two things for you (10 minutes, optional). If all you want is the mail on time, use the [alarm](../README.md#step-7-what-time-should-the-mail-come-optional), which is simpler.
 
 - When a new mail reaches the sending Gmail, it wakes the program, and **the reply comes within 5–10 minutes**.
-- It wakes the program once every morning around 6:45, so **the morning mail comes at 7:00** even on days when GitHub starts its scheduled runs late.
+- It wakes the program once a day, around 15 minutes before your mail time, so **the mail comes on time** even on days when GitHub starts its scheduled runs late.
+
+It has to see whether a new mail has come, so unlike the alarm, Google also asks you to give it access to Gmail. If you would rather not, use only the alarm ([Privacy and keys](#privacy-and-keys)).
 
 **1) Make a GitHub token**
 
@@ -221,7 +228,7 @@ Google's free Apps Script can do two things for you (10 minutes, optional). If a
 
 - [ ] Sign in with the **sending Gmail account**, open [Apps Script](https://script.google.com) and press **New project**.
 - [ ] Open [`tools/gmail-doorbell.gs`](../tools/gmail-doorbell.gs) and press the copy button (**Copy raw file**). Delete everything in the editor and paste.
-- [ ] In the line `const REPO = 'OWNER/PaperDigest';` near the top, replace `OWNER` with your GitHub username.
+- [ ] In the line `const REPO = 'OWNER/PaperDigest';` near the top, replace `OWNER` with your GitHub username. If your mail does not come at 7, change `MORNING_HOUR` and `MORNING_MINUTE` as in [this table](#change-the-mail-time), too.
 - [ ] If you changed the time zone in step 5 of the setup, replace `America/New_York` in the line `const TIMEZONE` with yours. Then save (💾).
 - [ ] If the sending Gmail gets other mails too, add a space and `from:your-everyday-address` after `newer_than:1d` in the line `const SEARCH`. Then it wakes the program only for your own requests.
 - [ ] On the left, open ⚙️ **Project Settings**. At the bottom, under **Script Properties**, press **Add script property**, enter `GITHUB_TOKEN` as the property and the token as the value, and press **Save script properties**.
@@ -235,7 +242,7 @@ Google's free Apps Script can do two things for you (10 minutes, optional). If a
 <details><summary>Good to know, and how to stop</summary>
 
 - The token can only handle the Actions of your repository and cannot read its code. The doorbell only wakes the program, and never sends the text of a mail to GitHub.
-- If you added the morning alarm before, delete its line `morning` under ⏰ **Triggers** in that project. The doorbell now wakes the program instead.
+- If you added the alarm before, delete its line `morning` under ⏰ **Triggers** in that project. The doorbell now wakes the program instead.
 - If you change the mail time, change the time of the doorbell [as well](#change-the-mail-time).
 - If you replace the script with a newer one, run `setup` once more. Under ⏰ **Triggers** you should see two lines, `ring` and `morning`.
 - If it fails, Google sends an error mail to the sending Gmail. Check which repository the token is for and its Actions permission.
@@ -245,7 +252,18 @@ Google's free Apps Script can do two things for you (10 minutes, optional). If a
 
 ## Change the settings
 
-Open [edit `config.toml`](../../../edit/main/config.toml), change the value, and press **Commit changes**. Leave the quotes and the `=` as they are.
+Press **Change settings** at the bottom of any mail, or [open it here](https://uihyn.github.io/PaperDigest-template-en/#settings). It starts with your current settings, and you pick only what you want to change.
+
+| What you pick | What you can do |
+|---|---|
+| **Interests** | Tell an AI what to change, add and remove keywords and researchers one by one, or add, rename and remove [research topics](#divide-into-themes) |
+| **Mail time** | Any full hour from 5 in the morning to 9 in the evening. If you use the alarm or a scheduled AI task, it then shows you how to move their times |
+| **Paper limit** | Set a maximum for each mail, or take it away |
+| **Mail address** | Put in a new address and get a test mail |
+
+These changes go into your own repository, so each time you make a [key](#privacy-and-keys) that lasts one day (about 1 minute). The page also has a way to change everything on GitHub without a key.
+
+For anything else, open [edit `config.toml`](../../../edit/main/config.toml), change the value, and press **Commit changes**. Leave the quotes and the `=` as they are.
 
 | What you want to change | Which line |
 |---|---|
@@ -263,17 +281,21 @@ Open [edit `config.toml`](../../../edit/main/config.toml), change the value, and
 
 ### Change the mail time
 
-- [ ] In [`config.toml`](../../../edit/main/config.toml), change `send_time = "07:00"` to the time you want. Use a full hour.
-- [ ] In [`paper-digest.yml`](../../../edit/main/.github/workflows/paper-digest.yml), replace the `cron` line with the one in the table below. The run that sends the mail starts 13 minutes before the mail time.
+Pick **Mail time** in [Change settings](https://uihyn.github.io/PaperDigest-template-en/#settings), and it takes you through the steps below. To do it by hand:
+
+- [ ] In [`config.toml`](../../../edit/main/config.toml), change `send_time = "07:00"` to the time you want. 8 in the evening is `"20:00"`.
 - [ ] If you use a [scheduled AI task](#switch-to-another-ai), change its time as in the table too. Too early, and the papers of the day are not there yet. Too late, and the summaries miss the mail.
 - [ ] If you added the alarm or the doorbell, open its project in [Apps Script](https://script.google.com), change `MORNING_HOUR` and `MORNING_MINUTE` as in the table, save, and press **▷ Run** again. For the doorbell, choose `setup` in the list of functions at the top first.
 
-| Mail time | `cron` line | Claude | Gemini | ChatGPT | Alarm, doorbell |
-|---|---|---|---|---|---|
-| 06:00 | `- cron: '47 3,5,8,10,13,15,18,21 * * *'` | 4:17 | 5:10 | 5:30 | 5:45 |
-| 07:00 (as it comes) | `- cron: '47 4,6,8,10,13,15,18,21 * * *'` | 5:17 | 6:10 | 6:30 | 6:45 |
-| 08:00 | `- cron: '47 5,7,9,10,13,15,18,21 * * *'` | 6:17 | 7:10 | 7:30 | 7:45 |
-| 09:00 | `- cron: '47 6,8,10,13,15,18,21 * * *'` | 7:17 | 8:10 | 8:30 | 8:45 |
+| Mail time | Claude | Gemini | ChatGPT | Alarm, doorbell |
+|---|---|---|---|---|
+| 06:00 | 4:17 | 5:10 | 5:30 | 5:45 |
+| 07:00 (as it comes) | 5:17 | 6:10 | 6:30 | 6:45 |
+| 08:00 | 6:17 | 7:10 | 7:30 | 7:45 |
+| 09:00 | 7:17 | 8:10 | 8:30 | 8:45 |
+| 20:00 | 18:17 | 19:10 | 19:30 | 19:45 |
+
+For any other time, keep the same distance: Claude 1 hour 43 minutes before, Gemini 50 minutes, ChatGPT 30 minutes, the alarm 15 minutes. Without the alarm or the doorbell, the mail goes out with the first automatic run after your time, which is usually a few hours late.
 
 ### Change the time zone
 
@@ -338,6 +360,79 @@ Go from top to bottom. If you delete the repository first, the scheduled task an
 
 You can restore a repository you deleted by mistake within 90 days, on GitHub under **Settings → Repositories → Deleted repositories**.
 
+## Privacy and keys
+
+**Neither the developer nor anyone else can see your information or your research, or interfere with your mails.** The reason is simple: the program runs only inside your own accounts, and nothing leads from it to the developer. Only the AI you ask for summaries reads your interests and the papers.
+
+<img src="pictures/data-flow.svg" width="480" alt="Your GitHub, your Gmail and your inbox are all inside your own accounts. Outside, paper search sites get search words, names of researchers, and the IDs of papers and journals, and send back new papers. Only if you ask for summaries, the AI you choose gets your interests and the papers, and sends back scores and summaries. Nothing goes out to the developer. All that comes in from the developer is a copy of the program, once">
+
+### Who can see what
+
+| | Interests and papers found | Mail addresses | App password | Sending mails |
+|---|---|---|---|---|
+| **You** | Yes | Yes | Not once it is in | Change or stop it any time |
+| **The developer and other people** | No | No | No | Cannot interfere |
+| **The AI you ask for summaries** | Reads them | No | No | Only writes the scores and summaries for the mails |
+| **Paper search sites** | Get only search words, names of researchers and paper numbers. They do not know who is asking | No | No | Cannot interfere |
+
+GitHub and Google are the companies that keep your accounts, so the repository and the mails are on their computers. GitHub treats the contents of private repositories as confidential, and its [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#e-private-repositories) list the few cases in which it may look inside, for example for security or because the law requires it.
+
+### Why, and how to check it
+
+| | Why | Check it yourself |
+|---|---|---|
+| **Only you can see your research** | What you write and the papers it finds stay in your private repository, and the mails stay in your Gmail. The developer has no way into your repository, and cannot even tell that you use the program. | Open the address of your repository in an incognito window. Anyone who is not you only gets 404, page not found. Also look at [who has access](../../../settings/access): it should be just you. |
+| **Nothing goes to the developer** | The program connects only to the places in [the table below](#where-the-program-connects-to). The developer has no server, and nothing counts who uses the program. | All of the code is public. Give your AI the address of the [shared repository](https://github.com/uihyn/PaperDigest-template-en) and ask it to "find everything this program sends out". |
+| **Nobody can interfere with your mails** | The program is a copy that belongs to you, so it stays the same even if the developer changes the original. The mails go from your Gmail only to the addresses you entered. | The Sent folder of that Gmail keeps every mail the program sends. The [list of runs](../../../actions/workflows/paper-digest.yml) shows when it did what. |
+| **What you type on the setup page does not leak** | It goes straight from your browser to your GitHub. If the page tried to connect to anything other than GitHub and Europe PMC, the browser would block it (CSP). | Open the Network tab of the developer tools (F12) while you do the setup. It shows every address the page connects to. |
+| **The AI reads only what you give it** | To score papers it has to read your interests and the papers. Your addresses and the password are secrets, which it cannot see. If you do not ask for summaries, nothing goes to an AI. | The settings of your AI show whether it may learn from what you give it, and let you change that ([Claude](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings), [Gemini](https://support.google.com/gemini/answer/13278892), and Data Controls in the settings of ChatGPT). |
+
+### Where the program connects to
+
+This is the full list. If the code ever connects to a place that is not in it, an automatic test ([test_privacy.py](../tests/test_privacy.py)) fails.
+
+| Place | What it sends | What it gets | Code |
+|---|---|---|---|
+| Your GitHub: `github.com`, `api.github.com` | The records and settings it keeps in your repository | The interests and records in your repository | [store.py](../paperdigest/store.py), [wake.py](../paperdigest/wake.py), [privacy.py](../paperdigest/privacy.py), [setup page](setup/lib.js) |
+| Your Gmail: `smtp.gmail.com`, `imap.gmail.com` | Mails to the addresses you entered | [The requests you send by mail](#mail-requests) | [mailer.py](../paperdigest/mailer.py), [inbox.py](../paperdigest/inbox.py) |
+| Europe PMC: `www.ebi.ac.uk` | Keywords, names of authors to follow, [what you search for by mail](#mail-requests), paper numbers, journal numbers (ISSN) | New papers, abstracts, full texts | [europepmc.py](../paperdigest/europepmc.py), [setup page](setup/lib.js) |
+| NCBI: `eutils.ncbi.nlm.nih.gov`, `pmc.ncbi.nlm.nih.gov` | Paper numbers | Open full texts | [europepmc.py](../paperdigest/europepmc.py) |
+| bioRxiv, medRxiv: `api.biorxiv.org` and the full-text address it gives | Paper numbers (DOI) | Full texts of preprints | [europepmc.py](../paperdigest/europepmc.py) |
+| Crossref: `api.crossref.org` | Paper numbers (DOI) | Affiliations of the authors | [details.py](../paperdigest/details.py) |
+| OpenAlex: `api.openalex.org` | Journal numbers (ISSN) | Citation counts (for estimated impact factors) | [impact.py](../paperdigest/impact.py) |
+
+- **Your research summary, topics, claims and exclusions are never sent to a search site.** The interest score is worked out inside your GitHub.
+- **GitHub's computers do the searching.** So the search sites get neither your name, nor your mail address, nor the address of your computer (IP). There is one exception: the numbers of recent papers next to your keywords on the setup page come straight from Europe PMC to your browser.
+- **The mails have no hidden pictures or tracking links.** Nobody is told whether you opened a mail or what you pressed.
+- **The 'Change settings' button in the mails does not give away the name of your repository either.** The name comes after the `#` in the address. Browsers do not send that part when they open a page, so only the page open in your own window reads it.
+
+### When this no longer holds
+
+- **If you make the repository public,** anyone can see your interests and records. The program checks this on every run, and tells you at the bottom of the mails if it is public.
+- **People you invite to the repository** can see your interests and records, and **everyone in the list of recipients** gets the same mail.
+- **If you write to the developer,** the developer sees that mail and your address.
+- **The developer publishes the setup page and the original program.** So that you can judge for yourself whether to trust them, all of the code and [every change to it](https://github.com/uihyn/PaperDigest-template-en/commits/main) are public. If you would rather not give the page a key, follow the steps on the [front page of the repository](../README.md) and do everything on GitHub yourself.
+- **Visits to the setup page** are logged by GitHub for security ([what GitHub says](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)). The developer cannot see them.
+
+### The keys you hand over, and how to end them
+
+| What you hand over | What it is used for | Where it is kept | How to end it |
+|---|---|---|---|
+| **App password** (16 letters) | Sending the paper mails from the sending Gmail, and reading [the requests you send by mail](#mail-requests) | GitHub Secrets. Once it is in, not even you can read it again | Delete it on the [app passwords page](https://myaccount.google.com/apppasswords). Changing your Google password deletes it, too |
+| **Setup key** `PaperDigest setup …` | Lets the setup page put your interests, settings and secrets into your repository and send a mail. You also need one to [change the settings](#change-the-settings) | The window of the setup page. It is gone when you close it | It ends by itself after a day. You can also delete it right away on the [token page](https://github.com/settings/personal-access-tokens) |
+| **Alarm key** `PaperDigest alarm …` | Waking the program once a day | Apps Script in your own Google account | Delete it on the token page |
+| **Doorbell key** `PaperDigest-doorbell` | Waking the program when a new mail arrives | Apps Script in the sending Gmail account | Delete it on the token page |
+
+- **You never enter a login password.** You sign in to GitHub and Google only in their own windows.
+- **A key opens one repository.** It cannot change your other repositories or your account. The alarm key and the doorbell key can only handle runs, so they cannot change anything in the repository either.
+- **Do not write the app password down anywhere else.** Anyone who knows the 16 letters can read and send the mail of that Gmail. If that makes you uneasy, make a new Gmail just for the paper mails.
+- **In the inbox it opens only your requests.** It looks there only if your address is not the sending Gmail itself. It checks who sent each mail and reads only those from your address.
+- **The alarm cannot see your mail or files.** You allow it two things in Google: to connect to GitHub, and to ring while you are away.
+- **The doorbell needs access to Gmail.** Google has no smaller permission such as "see whether there is new mail", so it asks for reading, sending and deleting mail all at once. The script looks only at the sender and the date, and never reads the text.
+- **"Google hasn't verified this app"** means that Google has not reviewed it. It is your own script, which you have just pasted, so nobody reviewed it.
+
+[Stop for good](#stop-for-good) tells you in which order to delete everything.
+
 ## What it costs
 
 - **GitHub:** free. A private repository gets 2,000 free minutes of running time a month, and this program uses about 700–1,400 of them, depending on the AI you use and on the alarm. If you have not registered a payment method, nothing is charged when they run out. The runs just stop.
@@ -347,6 +442,8 @@ You can restore a repository you deleted by mistake within 90 days, on GitHub un
 ## When something goes wrong
 
 First open that day's run on the [Actions page](../../../actions/workflows/paper-digest.yml) and look at the result at the bottom. A line with `✘` is the cause. A line with `⚠` is something the next run does again by itself.
+
+If that does not help, write to the developer: [willowyu99@gmail.com](mailto:willowyu99@gmail.com). Please add the version from the bottom of your mails (the date of the program's last change) and the line with `✘`. Never send passwords or keys.
 
 ### A run does not start or fails
 
@@ -368,7 +465,7 @@ First open that day's run on the [Actions page](../../../actions/workflows/paper
 |---|---|
 | No mail | Look in the spam folder and the Promotions tab. If you receive the mails at the sending Gmail, check that `DIGEST_TO` is exactly the same address as `SMTP_USER`, without a `+` |
 | Nothing arrives at a school or work address | The spam filter of your institution may be blocking it. Have the sending address allowed, or use a personal Gmail address to receive |
-| Not there at 7 in the morning | On days without new papers no mail is sent. GitHub often starts its scheduled runs a few hours late, and the mail goes out with the run that comes late. To get it at 7, add the [morning alarm](../README.md#step-7-do-you-want-the-mail-at-7-sharp-optional). If you have it already, open its project in [Apps Script](https://script.google.com) and look for the line `morning` under ⏰ **Triggers**. If it is not there, press **▷ Run** again |
+| Not there at your mail time | On days without new papers no mail is sent. GitHub often starts its scheduled runs a few hours late, and the mail goes out with the run that comes late. To get it on time, add the [alarm](../README.md#step-7-what-time-should-the-mail-come-optional). If you have it already, open its project in [Apps Script](https://script.google.com) and look for the line `morning` under ⏰ **Triggers**. If it is not there, press **▷ Run** again |
 | No reply to a mail request | Check that you wrote from an address in `DIGEST_TO` (or `INBOX_ALLOW`), and that the time of the next automatic run has passed. The line `Mail requests:` in the result of the run gives the reason |
 | The reply says `Your interests could not be changed` | The reply gives the reason. If you use themes, you need a line `theme: name` |
 
@@ -378,8 +475,8 @@ First open that day's run on the [Actions page](../../../actions/workflows/paper
 |---|---|
 | Many papers you do not care about | See in the list of `Check` which keyword brought them in, then add `(with: …)` to it or add exclusions. If you give the result to an AI together with the request in [step 3 of the front page](../README.md#step-3-which-papers-should-it-find), it finds and corrects them for you |
 | Too few papers | Add words that mean the same, or put `*` at the end of a word to widen it |
-| No AI summaries in the daily mail | Look at that day's run [where the scheduled task is](#switch-to-another-ai). It did not run, or it finished after 7:00. ChatGPT may be waiting for you to allow it to save. If you changed the mail time, [adjust the time of the task](#change-the-mail-time) too. You can get that day's summaries right away with the file attached to the mail |
-| ChatGPT says that today's papers are not ready | The run before dawn was late that day. After the mail has arrived, say `Please try again` in the same chat, and a mail with summaries follows |
+| No AI summaries in the daily mail | Look at that day's run [where the scheduled task is](#switch-to-another-ai). It did not run, or it finished after the mail had gone out. ChatGPT may be waiting for you to allow it to save. If you changed the mail time, [adjust the time of the task](#change-the-mail-time) too. You can get that day's summaries right away with the file attached to the mail |
+| ChatGPT says that today's papers are not ready | The run that collects the papers was late that day. After the mail has arrived, say `Please try again` in the same chat, and a mail with summaries follows |
 | A periodic mail came without summaries | Press **Run now** in the scheduled task (for ChatGPT, say `Please try again` in the same chat). Once the summary is there, a mail with it follows (within a week of the mail date) |
 | A GitHub error or warning in the scheduled task | Check that you chose your repository in the GitHub connection (for Claude, in the app installation too), and run it again |
 | A paper has no IF or affiliations | Preprints have no IF. Affiliations appear only if the publisher has submitted them. If they come in late, they are in the next periodic mail |

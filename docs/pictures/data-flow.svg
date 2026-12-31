@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 378" width="480" height="378" role="img">
+  <title>Where your information goes</title>
+  <desc>Your GitHub, your Gmail and your inbox are all inside your own accounts. Outside, paper search sites get search words, names of researchers, and the IDs of papers and journals, and send back new papers. Only if you ask for summaries, the AI you choose gets your interests and the papers, and sends back scores and summaries. Nothing goes out to the developer. All that comes in from the developer is a copy of the program, once.</desc>
+  <style>
+    text { font: 14px -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; fill: #1f2328 }
+    .bold { font-weight: 600 }
+    .small { font-size: 12px }
+    .name { font-size: 13.5px; font-weight: 600 }
+    .soft { fill: #59636e }
+    .mine { fill: #0550ae }
+    .mid { text-anchor: middle }
+    .page { fill: #f6f8fa; stroke: #d0d7de }
+    .inside { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.5 }
+    .window { fill: #fff; stroke: #d0d7de }
+    .way { stroke: #59636e; stroke-width: 1.5 }
+    .maybe { stroke-dasharray: 5 4 }
+    .none { stroke: #afb8c1; stroke-width: 1.5 }
+    .arrow { fill: #59636e }
+    .no { fill: #fff; stroke: #cf222e; stroke-width: 1.5 }
+  </style>
+  <rect class="page" x=".5" y=".5" width="479" height="377" rx="10"/>
+
+  <!-- inside your accounts -->
+  <text x="14" y="24" class="bold small soft">Inside your accounts</text>
+  <rect class="inside" x="12" y="34" width="172" height="292" rx="8"/>
+  <text x="98" y="54" class="mid small bold mine">Only you can open them</text>
+  <rect class="window" x="22" y="64" width="152" height="60" rx="6"/>
+  <text x="98" y="89" class="mid bold">Your GitHub</text>
+  <text x="98" y="109" class="mid small soft">Interests, papers, scores</text>
+  <path class="way" d="M98 129 v19"/>
+  <path class="arrow" d="M93 147 h10 l-5 8 z"/>
+  <text x="110" y="146" class="small soft">Paper mail</text>
+  <rect class="window" x="22" y="160" width="152" height="60" rx="6"/>
+  <text x="98" y="185" class="mid bold">Your Gmail</text>
+  <text x="98" y="205" class="mid small soft">Sends the mail</text>
+  <path class="way" d="M98 225 v19"/>
+  <path class="arrow" d="M93 243 h10 l-5 8 z"/>
+  <rect class="window" x="22" y="256" width="152" height="60" rx="6"/>
+  <text x="98" y="281" class="mid bold">Your inbox</text>
+  <text x="98" y="301" class="mid small soft">The mail arrives</text>
+
+  <!-- outside your accounts -->
+  <text x="336" y="24" class="bold small soft">Outside</text>
+  <rect class="window" x="334" y="34" width="134" height="88" rx="8"/>
+  <text x="401" y="63" class="mid name">Paper search sites</text>
+  <text x="401" y="85" class="mid small soft">Do not know</text>
+  <text x="401" y="101" class="mid small soft">who is asking</text>
+  <text x="259" y="46" class="mid small">Search words, names,</text>
+  <text x="259" y="61" class="mid small">paper and journal IDs</text>
+  <path class="way" d="M192 70 h127"/>
+  <path class="arrow" d="M318 65 v10 l8 -5 z"/>
+  <text x="259" y="92" class="mid small">New papers</text>
+  <path class="way" d="M199 101 h127"/>
+  <path class="arrow" d="M200 96 v10 l-8 -5 z"/>
+  <rect class="window maybe" x="334" y="136" width="134" height="88" rx="8"/>
+  <text x="401" y="165" class="mid name">The AI you choose</text>
+  <text x="401" y="187" class="mid small soft">Reads them only if</text>
+  <text x="401" y="203" class="mid small soft">you want summaries</text>
+  <text x="259" y="156" class="mid small">Interests and papers</text>
+  <path class="way maybe" d="M192 165 h127"/>
+  <path class="arrow" d="M318 160 v10 l8 -5 z"/>
+  <text x="259" y="194" class="mid small">Scores and summaries</text>
+  <path class="way maybe" d="M199 203 h127"/>
+  <path class="arrow" d="M200 198 v10 l-8 -5 z"/>
+  <rect class="window" x="334" y="238" width="134" height="88" rx="8"/>
+  <text x="401" y="267" class="mid name">The developer</text>
+  <text x="401" y="289" class="mid small soft">Gets nothing,</text>
+  <text x="401" y="305" class="mid small soft">so knows nothing</text>
+  <text x="259" y="254" class="mid small bold">Nothing goes out</text>
+  <path class="none" d="M192 268 h134"/>
+  <circle class="no" cx="259" cy="268" r="7"/>
+  <path class="no" d="M254 273 l10 -10"/>
+  <text x="259" y="294" class="mid small">A copy of the program</text>
+  <path class="way" d="M199 303 h127"/>
+  <path class="arrow" d="M200 298 v10 l-8 -5 z"/>
+  <text x="259" y="318" class="mid small soft">once</text>
+
+  <text x="14" y="346" class="small soft">Dotted lines: only if you ask an AI for summaries.</text>
+  <text x="14" y="363" class="small soft">GitHub and Google are the companies that keep your accounts.</text>
+</svg>

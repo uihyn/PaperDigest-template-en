@@ -9,22 +9,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://www.ebi.ac.uk; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="google" content="notranslate">
-<title>Set up PaperDigest</title>
-<meta name="description" content="New papers in your field, in your inbox every morning. Answer a few questions and press the button.">
-<meta property="og:title" content="Set up PaperDigest">
-<meta property="og:description" content="New papers in your field, in your inbox every morning. Answer a few questions and press the button.">
+<meta name="theme-color" content="#08090f">
+<title>PaperDigest</title>
+<meta name="description" content="New papers in your field, in your inbox every morning. It is free, and you set it up by following the buttons.">
+<meta property="og:title" content="PaperDigest">
+<meta property="og:description" content="New papers in your field, in your inbox every morning. It is free, and you set it up by following the buttons.">
 <meta property="og:image" content="https://uihyn.github.io/PaperDigest-template-en/setup/card.jpg">
 <link rel="icon" href="setup/plane.svg">
 <link rel="stylesheet" href="setup/style.css">
 </head>
 <body>
+<div id="intro" hidden></div>
 <main id="guide">
   <header>
     <div class="brand"><img src="setup/plane.svg" alt="">PaperDigest<button id="float" type="button" hidden>Put at the side</button></div>
   </header>
   <section id="screen"><noscript><h1>Please turn on JavaScript</h1><p class="note">If you cannot, use the <a href="https://github.com/uihyn/PaperDigest-template-en#readme">written guide</a>.</p></noscript></section>
   <div id="strip" role="status" hidden></div>
-  <footer><button id="back" type="button" hidden>Back</button><button id="main" type="button" hidden></button></footer>
+  <footer><button id="back" type="button" title="Back" aria-label="Back" hidden></button><button id="main" type="button" hidden></button></footer>
 </main>
 <aside id="stage">
   <div id="beside"><p><b>The guide is in its own window.</b> Follow along there. If you close this tab, the guide closes too.</p><button id="home" type="button">Bring the guide back into this tab</button></div>
@@ -33,6 +35,7 @@
 <script src="requests.js"></script>
 <script src="setup/lib.js"></script>
 <script src="setup/map.js"></script>
+<script src="setup/about.js"></script>
 <script src="setup/scenes.js"></script>
 <script src="setup/app.js"></script>
 </body>
