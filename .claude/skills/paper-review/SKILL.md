@@ -1,6 +1,6 @@
 ---
 name: paper-review
-description: Use to rate the candidate papers of a PaperDigest daily or periodic mail (weekly, monthly, quarterly) from 0 to 10 against my research, summarize the picked papers as key conclusions, main results and relevance to my research, and push them as review/<name>.json (scheduled tasks of an AI that works in the repository, such as Claude or Gemini), or to go through a papers-for-ai attachment or a paper mail in a chat. To fill in, review or edit interests.md, use the interests skill instead.
+description: Use to rate the candidate papers of a PaperDigest daily or periodic mail (weekly, monthly, quarterly, half-yearly, yearly) from 0 to 10 against my research, summarize the picked papers as key conclusions, main results and relevance to my research, and push them as review/<name>.json (scheduled tasks of an AI that works in the repository, such as Claude or Gemini), or to go through a papers-for-ai attachment or a paper mail in a chat. To fill in, review or edit interests.md, use the interests skill instead.
 ---
 
 # Paper mails: ratings and summaries
@@ -12,10 +12,12 @@ by the subscription or chat of the AI that the owner of the repository uses (Cla
 |---|---|---|---|
 | Daily `daily-<mail date>` | Every day | Collected before that day's mail | 4 points or more, and papers by authors to follow, up to 10 |
 | Weekly `weekly-<mail date>` | Mondays | Collected last week, Monday to Sunday | 2–5 must-read papers |
-| Monthly `monthly-<mail date>` | The 1st of the month | Last month | 3–10 must-read papers |
-| Quarterly `quarterly-<mail date>` | Jan 1, Apr 1, Jul 1, Oct 1 | Last quarter | 10 must-read papers |
+| Monthly `monthly-<mail date>` | The 1st of the month | Last month | Must-read papers only, up to 10 |
+| Quarterly `quarterly-<mail date>` | Jan 1, Apr 1, Jul 1, Oct 1 | Last quarter | Must-read papers only, up to 10 |
+| Half-yearly `halfyearly-<mail date>` | Jan 1, Jul 1 | The last 6 months | Must-read papers only, up to 10 |
+| Yearly `yearly-<mail date>` | Jan 1 | Last year | Must-read papers only, up to 10 |
 
-All mails go out at `send_time` in `config.toml` (07:00 as it comes).
+All mails go out at `send_time` in `config.toml` (07:00 as it comes). The periodic mails do not search for new papers. They pick again from the papers collected in their period.
 
 There are three situations.
 
@@ -44,9 +46,9 @@ Give every candidate a whole-number score from 0 to 10 and a one-line reason in 
 A paper by an author to follow scores high only if its subject fits, too. Do not raise or lower a score because of the journal's reputation (IF) or the authors' affiliations
 (the mail shows those separately). A paper without a summary appears at the bottom of the mail with only its score and reason, so that one line has to say why it matters less.
 
-If an earlier mail (daily, weekly, monthly) has already scored some candidates, compare them across the whole period and change only the scores that need it. Monthly and quarterly
-mails pick the most important papers of their period, so compare more strictly than for a weekly mail. If the interests are divided into themes, rate each theme only against that
-theme's 'My research'. The same paper may get different scores in different themes.
+If an earlier mail has already scored some candidates, compare them across the whole period and change only the scores that need it. The monthly, quarterly, half-yearly and yearly
+mails hold only the important papers of their period, so the longer the period, the more strictly you compare. If the interests are divided into themes, rate each theme only against
+that theme's 'My research'. The same paper may get different scores in different themes.
 
 ## How to write summaries
 
@@ -59,15 +61,18 @@ Do not address the reader by name. Write 'your research' and 'research claim 1'.
 - `basis`: `"full_text"` if you read the full text, `"abstract"` if you read only the abstract.
 - Keep every sentence to 400 characters or fewer. Never make up numbers or results that the source does not give. If an abstract says little about results, write only what is there. Remember that preprints have not been peer reviewed.
 - If a paper has neither an abstract nor a full text, leave `conclusions` and `results` empty (`[]`) and say in `relevance` that you judged by the title alone. `basis` is then `"abstract"`.
-- If a periodic mail includes a paper below the usual score only to reach the minimum number, say honestly in `relevance` that it falls short but is among the best of the period.
+- If a weekly mail includes a paper below the usual score only to reach the minimum number, say honestly in `relevance` that it falls short but is among the best of the period. The longer mails are not filled up.
 
-`topics`, 2–4 key topics (5 at most, periodic mails only): group the candidates of the period by subject (they need not be must-read papers). Give each topic a short English `name`,
-a `summary` of one or two sentences (what is new, where the papers agree or disagree), and in `papers` the list of ids of the candidates that belong to it. The topics stand at the top of the mail.
+`topics`, 2–4 key topics (5 at most, periodic mails only): group the candidates of the period by subject. Give each topic a short English `name`, a `summary` of one or two sentences
+(what is new, where the papers agree or disagree), and in `papers` the list of ids of the candidates that belong to it (if there are many, up to 5 that represent it). The topics stand
+at the top of the mail. In a weekly mail they may include candidates that are not must-read papers. In the monthly and longer mails, put in only must-read papers, and write no topics if
+there are fewer than 2 of them.
 
 ## A. Scheduled task (in the repository)
 
-The program picks the papers to summarize, by score. A periodic mail takes the papers at or above the usual score (normally 7), from the highest down, up to its maximum number. If there are too few,
-it adds the next best with 4 points or more until it reaches its minimum number. A daily mail takes papers with 7 points or more ('must-read papers'), with 4–6 points ('related papers'),
+The program picks the papers to summarize, by score. A periodic mail takes the papers at or above the usual score (normally 7, 'must-read papers'), from the highest down, up to its maximum number.
+If there are too few, only the weekly mail adds the next best with 4 points or more until it reaches its minimum number. The monthly and longer mails hold must-read papers only: if there are few,
+the mail is short, and the other papers are not even listed by title. So never raise a score to reach a number. A daily mail takes papers with 7 points or more ('must-read papers'), with 4–6 points ('related papers'),
 and papers by authors to follow even when they score low ('other papers by authors you follow').
 
 1. Run `python3 -m paperdigest review pending` to see which mails are waiting for summaries (for example `daily-2026-12-25`, `weekly-2026-12-28`).
@@ -77,6 +82,8 @@ and papers by authors to follow even when they score low ('other papers by autho
      `review collect` and do only the mails that `review pending` lists (if there are none, there is nothing to do).
    - If it says "No mail is waiting", change no files, answer in one line that there was nothing to do, and finish.
    - If there are several, do steps 2–6 for each, one at a time, in the order shown. **The daily mail comes first**: it has to be pushed before the mail goes out to be in that day's mail.
+     The periodic mails are listed from the shortest period to the longest. The scores and summaries you wrote for one are filled in for the next, so keep that order (for January 1, the monthly, quarterly,
+     half-yearly and yearly mails are all there).
 2. Run `python3 -m paperdigest review start <name>`. It prints my research, the rules for picking, and every candidate (title, authors, source, abstract),
    and makes the template `review/<name>.json`. If a candidate has a line `Full text: .data/fulltext/….txt`, read that file (start with the candidates likely to score high).
 3. Fill in `score` (a whole number from 0 to 10) and `reason` (one line in English) for **every candidate** in `scores`. For a periodic mail, scores from earlier mails are already there (`from`).
@@ -105,7 +112,7 @@ After the push, GitHub Actions moves the summary into the records and deletes th
 The safety filter of an AI sometimes stops the text while it rates or summarizes a life-science paper. Leave that paper there, and do not write it again, not even in other words.
 
 - Change that paper's entry to `{"skip": true}` and go on with the next paper. If you were stopped while rating, change the entry in `scores`. If you were stopped while summarizing, change the one in `summaries`.
-- A paper whose rating you skipped is listed under 'Not rated yet' in the mail, and is a candidate again for the next periodic mail. A paper whose summary you skipped appears with its score and sentences picked from the abstract.
+- A paper whose rating you skipped is listed under 'Not rated yet' in the mail (the monthly and longer mails only give the number), and is a candidate again for the next periodic mail. A paper whose summary you skipped appears with its score and sentences picked from the abstract.
 - Use this only for a paper where the text was stopped, never because a paper is hard or takes long to read.
 - If you could not rate a single paper, do not push the file. Say so and finish.
 
@@ -138,7 +145,7 @@ The safety filter of an AI sometimes stops the text while it rates or summarizes
 ## B. In a chat (attached file or mail)
 
 1. Use the `papers-for-ai-*.txt` file or the text of the mail that was put into the chat. If there is none and you have a Gmail connector, find the latest mail whose subject starts with
-   "Daily new papers" or "Weekly top papers (candidates)" (or Monthly, Quarterly) and open the file attached to it (only mails without summaries have one).
+   "Daily new papers" or "Weekly top papers (candidates)" (or Monthly, Quarterly, Half-yearly, Yearly) and open the file attached to it (only mails without summaries have one).
 2. If the file has a section 'What to do', follow its order and format exactly. How to rate and which papers to pick are in the file too. If you have only the text of a mail, ask the user what their research is.
 3. For the text of a mail, list the must-read papers from the highest score down in the form below, then add 2–4 key topics and a table of the papers you left out (title, score, one-line reason).
 

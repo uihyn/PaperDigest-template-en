@@ -43,7 +43,7 @@ Under each `## Heading`, one `- item` per line. The program does not read lines 
 | | With `name:` in front, the mail shows that name | `- Nuclear RNAi: NRDE-2, HRDE-1 (with: elegans)` |
 | `## Authors to follow` | Name (the PubMed form works too), with `(with: …)` for a common one | `- Julie M. Claycomb`, `- Lee HC (with: piRNA)` |
 | `## Exclude` | Papers with these words are left out, unless one of the `(unless: …)` words is there too | `- cancer, tumor (unless: germline)` |
-| `## Mails` | (In a theme) daily, weekly, monthly, quarterly, all, none (all, if left out) | `- daily, weekly` |
+| `## Mails` | (In a theme) daily, weekly, monthly, quarterly, half-yearly, yearly, all, none (all, if left out) | `- daily, weekly` |
 
 - There has to be at least one keyword line or author to follow (otherwise a run stops with 'Problem in the settings'). Do not use other `## headings`.
 - Matching ignores capitals, hyphens, spaces and a final s/es (`piRNA` also finds `piRNAs`, and `PIWI-interacting` is found with or without the hyphen). So do not list those forms.
