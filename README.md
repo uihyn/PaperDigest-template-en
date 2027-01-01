@@ -462,7 +462,8 @@ An AI rates the new papers against your research and writes a score, the key con
   ```
 
   </details>
-- [ ] Choose **Daily** and **5:17** AM under **Schedule**, and your `PaperDigest` under **Repository**. Leave the model and the rest as they are.
+- [ ] In the instructions box, change the model to **Opus 5**. The newer Opus models have a safety filter that sometimes stops the summary of a life-science paper halfway.
+- [ ] Choose **Daily** and **5:17** AM under **Schedule**, and your `PaperDigest` under **Repository**. Leave the rest as it is.
 - [ ] Remove everything you see under **Advanced settings → Connectors**, and press **Create**.
 - [ ] Press **Run now** in the task you made, and see that the run finishes under **History**. If it says there was nothing to do, it works (on the day before a periodic mail it pushes a summary).
 
@@ -556,7 +557,8 @@ Whichever AI you use, you can always follow **I only have a free account** above
 - **On a day when the summary is late**, the mail goes out on time without it.
 - **Claude**
   - If **History** shows a warning, check that you chose `PaperDigest` in both the GitHub connection and the app installation above, then press **Run now** again.
-  - Leave the model at its default (Opus). Depending on your plan, Fable is billed as extra usage (usage credits), and the task may be turned off.
+  - Use the model **Opus 5**. When their biology safety filter reacts, Opus 5.5 and 5.6 stop or switch to Opus 5 ([Anthropic explains why](https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models)). In a task you already have, change the model with **Edit** in the menu next to its name.
+  - Depending on your plan, Fable is billed as extra usage (usage credits), and the task may be turned off.
   - If you see `GitHub access is required for Claude Code cloud sessions` on a **Team or Enterprise** plan, the GitHub connector of your organization is still off. Once an Owner has turned it on, reload [Claude Code](https://claude.ai/code). If that does not help, ask whether **Cloud sessions** is on too, in the [admin settings for Claude Code](https://claude.ai/admin-settings/claude-code).
 - **Gemini**
   - If it says that **Automations** are not available, look at your plan. The free plan and Google AI Plus cannot schedule tasks. Work and school accounts cannot connect GitHub.
