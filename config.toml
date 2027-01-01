@@ -19,19 +19,34 @@ enabled = true
 weekday = "Mon"
 max_papers = 0             # most papers in one mail. 0 = no limit (we suggest 5 if you want one)
 papers = "2-5"             # how many must-read papers the AI summarizes and the mail shows as cards (the others as a title only)
+only_must_read = false     # true = must-read papers only, without filling up when there are few
 
-[monthly]                  # Monthly top papers: on the 1st, last month's must-read papers
+[monthly]                  # Monthly top papers: on the 1st, only the must-read papers among those collected last month
 enabled = true
 max_papers = 0             # 0 = no limit (we suggest 10 if you want one)
-papers = "3-10"
+papers = "10"              # most papers the AI summarizes and the mail shows as cards (further must-read papers appear with their title and a one-line rating)
+only_must_read = true      # must-read papers only. false = fill up to the number above and list the other papers by title too, like the weekly mail (the same goes for the longer mails below)
 
-[quarterly]                # Quarterly top papers: Jan 1, Apr 1, Jul 1 and Oct 1, last quarter's must-read papers
+[quarterly]                # Quarterly top papers: Jan 1, Apr 1, Jul 1 and Oct 1, only last quarter's must-read papers
 enabled = true
 max_papers = 0             # 0 = no limit (we suggest 10 if you want one)
 papers = "10"
+only_must_read = true
+
+[halfyearly]               # Half-yearly top papers: Jan 1 and Jul 1, only the must-read papers of the last 6 months
+enabled = true
+max_papers = 0             # 0 = no limit (we suggest 15 if you want one)
+papers = "10"
+only_must_read = true
+
+[yearly]                   # Yearly top papers: Jan 1, only last year's must-read papers
+enabled = true
+max_papers = 0             # 0 = no limit (we suggest 20 if you want one)
+papers = "10"
+only_must_read = true
 
 [review]                   # AI ratings and summaries for the periodic mails
-must_read_score = 7        # AI score (0 to 10) for a must-read paper. If there are too few, the next best fill up (4 points or more only)
+must_read_score = 7        # AI score (0 to 10) for a must-read paper. Only in the weekly mail, the next best fill up when there are too few (4 points or more only)
 wait_until = "18:00"       # how long a periodic mail waits for the AI on the mail date. After that the candidates go out first (without any earlier summaries it does not wait). A time before send_time counts as 4 hours after send_time
 candidates = 40            # most candidates the AI rates
 full_text = 10             # for how many of the best candidates the full text is fetched in advance
