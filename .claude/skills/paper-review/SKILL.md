@@ -81,8 +81,9 @@ and papers by authors to follow even when they score low ('other papers by autho
    and makes the template `review/<name>.json`. If a candidate has a line `Full text: .data/fulltext/….txt`, read that file (start with the candidates likely to score high).
 3. Fill in `score` (a whole number from 0 to 10) and `reason` (one line in English) for **every candidate** in `scores`. For a periodic mail, scores from earlier mails are already there (`from`).
    If `by` is empty, put in the name of the AI that writes the summary (`Gemini`, `ChatGPT`, `Claude`). It appears in front of the scores in the mail. Do not rename any field of the file.
+   **Finish one paper at a time**: read a paper, save its score and reason in the file, then go on to the next. If you write many at once and get stopped, you lose them all.
 4. Run `python3 -m paperdigest review check <name>`. It settles which papers get a summary (`picks`) from the scores and adds a slot for each of them in `summaries`.
-   Fill in every slot, and for a periodic mail write `topics` too (a daily mail has none).
+   Fill in every slot (save after each paper here too), and for a periodic mail write `topics` too (a daily mail has none).
    You may keep summaries copied from earlier mails. But if check says that the full text came in later, read it and revise the summary.
 5. Run `review check <name>` again and correct what it lists until it says "✔ Passed". Changing a score can change which papers get a summary, so run check once more after that.
 6. Commit only that one file and push it to your current working branch. If there are several mails, push each file as soon as it is done instead of all at the end.
@@ -91,13 +92,22 @@ and papers by authors to follow even when they score low ('other papers by autho
    - Do not change other files (interests.md, code, .data/).
    - If the push fails with a network error, try again a few times. If the terminal has no permission for GitHub, use the GitHub tool (plugin, connector) that the owner of the repository has connected,
      and put only that one file on a new branch. If a pull request is the only way, you may open one (it closes by itself once the program has taken the summary in and deleted the branch).
-7. As your final answer, write one line per mail: "Pushed the summary <name>: rated N candidates, summarized M" (for a periodic mail, also the number of key topics).
+7. As your final answer, write one line per mail: "Pushed the summary <name>: rated N candidates, summarized M" (for a periodic mail, also the number of key topics; if you skipped papers, also how many).
 
 After the push, GitHub Actions moves the summary into the records and deletes the branch if it held only summaries.
 
 - The daily mail goes out at the set time (`send_time`). If the summary is not there by then, the mail is sent with sentences picked from the abstracts. A daily summary that comes late is not mailed again. The weekly mail uses its ratings.
 - A periodic mail goes out with its summary at the same time on the mail date (or with the next run, if that time has passed). If there is no summary by then, the program waits until `wait_until` (18:00 as it comes) (or does not wait at all,
   if no summary has come on time in the last month or so) and sends a list of candidates first. If the summary comes later, a mail with it follows.
+
+### If a safety filter stops your text
+
+The safety filter of an AI sometimes stops the text while it rates or summarizes a life-science paper. Leave that paper there, and do not write it again, not even in other words.
+
+- Change that paper's entry to `{"skip": true}` and go on with the next paper. If you were stopped while rating, change the entry in `scores`. If you were stopped while summarizing, change the one in `summaries`.
+- A paper whose rating you skipped is listed under 'Not rated yet' in the mail, and is a candidate again for the next periodic mail. A paper whose summary you skipped appears with its score and sentences picked from the abstract.
+- Use this only for a paper where the text was stopped, never because a paper is hard or takes long to read.
+- If you could not rate a single paper, do not push the file. Say so and finish.
 
 ### What review/<name>.json looks like
 
