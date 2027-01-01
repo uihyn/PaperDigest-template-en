@@ -10,7 +10,7 @@ Already set up? Go to [Change settings](https://uihyn.github.io/PaperDigest-temp
 - **Everything is free, except AI summaries.** The search, the mails and the program cost nothing, and there are no ads. For AI summaries you use the AI plan you already have, or a free chat.
 - **Your computer can be off.** GitHub's computers search for you every day. Nothing is installed on yours.
 - **PubMed and bioRxiv in one search.** You get journal papers and preprints together.
-- **The best match comes first.** Papers are scored with your keywords and the researchers you follow, and top papers also come every week, month and quarter.
+- **The best match comes first.** Papers are scored with your keywords and the researchers you follow. Top papers also come in a mail of their own, from weekly to yearly.
 - **You can have several research topics.** Each one gets its own search and its own mail. You do not need a second copy of the program.
 - **You can change it any time.** Press **Change settings** at the bottom of any mail to change your interests, the time and the number of papers.
 - **Not even the developer can see your information.** Everything runs in a private repository in your own GitHub account, and the mails go out from your Gmail. Only the AI you ask for summaries reads your interests and the papers ([why, and how to check it](docs/guide.md#privacy-and-keys)).
@@ -27,8 +27,10 @@ It searches the journal articles in PubMed and the preprints on servers such as 
 |---|---|---|
 | **Daily new papers** | Every day that has new papers | The new papers that match your interests |
 | **Weekly top papers** | Mondays | Last week's 2–5 must-read papers and the key topics |
-| **Monthly top papers** | The 1st of the month | Last month's 3–10 must-read papers |
-| **Quarterly top papers** | Jan 1, Apr 1, Jul 1, Oct 1 | Last quarter's 10 must-read papers |
+| **Monthly top papers** | The 1st of the month | Only last month's must-read papers |
+| **Quarterly top papers** | Jan 1, Apr 1, Jul 1, Oct 1 | Only last quarter's must-read papers |
+| **Half-yearly top papers** | Jan 1, Jul 1 | Only the must-read papers of the last 6 months |
+| **Yearly top papers** | Jan 1 | Only last year's must-read papers |
 
 <img src=".github/mail-example.png" width="480" alt="Example of a daily mail: one card shows the score, title, authors and affiliations, journal and impact factor, key conclusion, main results, and relevance to your research">
 
@@ -548,7 +550,7 @@ You are all set. Your mails show sentences picked from the abstracts, and an int
 
 </details>
 
-✅ If you made a scheduled task, tomorrow's mail has the AI's scores, such as `ChatGPT 8/10`, and its summaries. That one task takes care of the daily, weekly, monthly and quarterly mails.
+✅ If you made a scheduled task, tomorrow's mail has the AI's scores, such as `ChatGPT 8/10`, and its summaries. That one task takes care of every mail, from daily to yearly.
 
 <details><summary>If you get stuck</summary>
 
@@ -582,7 +584,7 @@ You are all set. You can also read the mails for a while and set a maximum later
 <details><summary>👉 <b>Set a maximum</b></summary>
 
 - [ ] Open [edit `config.toml`](../../edit/main/config.toml).
-- [ ] `max_papers = 0` is in four places. Replace the `0` with the number you want. If you are not sure, use the number we suggest.
+- [ ] `max_papers = 0` is in six places. Replace the `0` with the number you want. If you are not sure, use the number we suggest.
 
   | Where | Mail | We suggest |
   |---|---|---|
@@ -590,6 +592,8 @@ You are all set. You can also read the mails for a while and set a maximum later
   | `[weekly]` | Weekly (Mondays) | 5 |
   | `[monthly]` | Monthly (the 1st) | 10 |
   | `[quarterly]` | Quarterly (every three months) | 10 |
+  | `[halfyearly]` | Half-yearly (every six months) | 15 |
+  | `[yearly]` | Yearly (every January) | 20 |
 
 - [ ] Press **Commit changes...** at the top right, and **Commit changes** once more in the window that opens.
 
