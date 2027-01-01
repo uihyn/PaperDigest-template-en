@@ -47,10 +47,16 @@ The sender is **PaperDigest**, and all mails are set for 7 in the morning in [yo
 |---|---|---|
 | **Daily new papers** | Every day that has new papers | New papers that match your interests. Ordered by AI score: must-read papers (7 or more), related papers (4–6), other papers by authors you follow. Papers that only share a keyword take one line each at the bottom |
 | **Weekly top papers** | Mondays | Last week's 2–5 must-read papers and the key topics |
-| **Monthly top papers** | The 1st of the month | Last month's 3–10 must-read papers |
-| **Quarterly top papers** | Jan 1, Apr 1, Jul 1, Oct 1 | Last quarter's 10 must-read papers |
+| **Monthly top papers** | The 1st of the month | Only last month's must-read papers |
+| **Quarterly top papers** | Jan 1, Apr 1, Jul 1, Oct 1 | Only last quarter's must-read papers |
+| **Half-yearly top papers** | Jan 1, Jul 1 | Only the must-read papers of the last 6 months |
+| **Yearly top papers** | Jan 1 | Only last year's must-read papers |
 
-Every mail starts with the highest score. That is the AI score, or the interest score in mails without an AI rating. At first there is no limit on the number of papers. If you [set a maximum](../README.md#step-9-how-many-papers-may-one-mail-hold-optional), the mail stops there, counting papers that appear as a title only, and a line at the end of the list says how many were left out. Papers left out of a daily mail can still make it into the weekly, monthly and quarterly mails.
+From the weekly mail on, nothing new is searched for. These mails pick again from the papers collected in their period. The monthly and longer mails hold only papers with an AI score of 7 or more: the best 10 with a summary, the others with their title and a one-line rating. They are never filled up with other papers, so if there is no such paper, the mail just says so. Without AI summaries, the 10 papers with the highest interest scores come as candidates.
+
+On days such as January 1, several of them arrive together. If you started only recently and they would all hold the same papers, you get just the one with the shortest period.
+
+Every mail starts with the highest score. That is the AI score, or the interest score in mails without an AI rating. At first there is no limit on the number of papers. If you [set a maximum](../README.md#step-9-how-many-papers-may-one-mail-hold-optional), the mail stops there, counting papers that appear as a title only, and a line at the end of the list says how many were left out. Papers left out of a daily mail can still make it into the periodic mails.
 
 What the cards show:
 
@@ -147,7 +153,7 @@ We study PINK1-Parkin mitophagy in models of Parkinson's disease.
 
 - What you write above the first `# Theme:` line, for example exclusions, counts for every theme.
 - Every theme needs at least one keyword or author to follow.
-- With `## Mails` you get only the mails you list (daily, weekly, monthly, quarterly). Without it you get them all.
+- With `## Mails` you get only the mails you list (daily, weekly, monthly, quarterly, half-yearly, yearly). Without it you get them all.
 - If you divide your interests later or rename a theme, earlier papers and AI scores carry over to the new name.
 
 ### Let an AI edit the file in your repository
@@ -268,9 +274,10 @@ For anything else, open [edit `config.toml`](../../../edit/main/config.toml), ch
 | What you want to change | Which line |
 |---|---|
 | Who gets the mails | Not in this file: the pencil next to the [secret](../../../settings/secrets/actions) `DIGEST_TO`. Separate several addresses with commas |
-| Maximum number of papers per mail | `max_papers` under `[daily]`, `[weekly]`, `[monthly]` and `[quarterly]`. It starts at `0`, which means no limit. If you want one, we suggest 15, 5, 10 and 10, in that order |
-| How many papers get a card (the others appear as a title only) | `max_cards = 15` under `[daily]`. In the periodic mails it is `papers = "2-5"`, the number of must-read papers the AI summarizes |
-| Turn a periodic mail off | `enabled = false` under `[weekly]`, `[monthly]` and `[quarterly]` |
+| Maximum number of papers per mail | `max_papers` under `[daily]`, `[weekly]`, `[monthly]`, `[quarterly]`, `[halfyearly]` and `[yearly]`. It starts at `0`, which means no limit. If you want one, we suggest 15, 5, 10, 10, 15 and 20, in that order |
+| How many papers get a card (the others appear as a title only) | `max_cards = 15` under `[daily]`. In the periodic mails it is `papers`, the number of must-read papers the AI summarizes |
+| Must-read papers only, or not | `only_must_read` under each periodic mail. It starts as `true` for the monthly and longer mails and as `false` for the weekly one. With `false`, the other papers are listed by title, and the next best fill up when there are too few must-read papers |
+| Turn a periodic mail off | `enabled = false` under `[weekly]`, `[monthly]`, `[quarterly]`, `[halfyearly]` or `[yearly]` |
 | Day of the weekly mail | `weekday = "Mon"` under `[weekly]` |
 | How many papers the AI summarizes each day, or no daily summaries | `summaries = 10` under `[daily]` (0 turns them off) |
 | Get a mail on days without new papers too | `send_when_empty = true` under `[daily]` |
