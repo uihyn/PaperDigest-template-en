@@ -420,7 +420,7 @@ You are all set. Your mails show sentences picked from the abstracts, and an int
 
 </details>
 
-✅ If you made a scheduled task, tomorrow's mail has the AI's scores, such as `ChatGPT 8/10`, and its summaries. That one task takes care of the daily, weekly, monthly and quarterly mails.
+✅ If you made a scheduled task, tomorrow's mail has the AI's scores, such as `ChatGPT 8/10`, and its summaries. That one task takes care of every mail, from daily to yearly.
 
 <details><summary>If you get stuck</summary>
 
@@ -454,7 +454,7 @@ You are all set. You can also read the mails for a while and set a maximum later
 <details><summary>👉 <b>Set a maximum</b></summary>
 
 - [ ] Open [edit `config.toml`](../edit/main/config.toml).
-- [ ] `max_papers = 0` is in four places. Replace the `0` with the number you want. If you are not sure, use the number we suggest.
+- [ ] `max_papers = 0` is in six places. Replace the `0` with the number you want. If you are not sure, use the number we suggest.
 
   | Where | Mail | We suggest |
   |---|---|---|
@@ -462,6 +462,8 @@ You are all set. You can also read the mails for a while and set a maximum later
   | `[weekly]` | Weekly (Mondays) | 5 |
   | `[monthly]` | Monthly (the 1st) | 10 |
   | `[quarterly]` | Quarterly (every three months) | 10 |
+  | `[halfyearly]` | Half-yearly (every six months) | 15 |
+  | `[yearly]` | Yearly (every January) | 20 |
 
 - [ ] Press **Commit changes...** at the top right, and **Commit changes** once more in the window that opens.
 
